@@ -332,12 +332,19 @@
       box.dataset.state = 'done';
       var ok = $('.dl-success', box);
       ok.hidden = false;
-      var url = typeof d.download_url === 'string' && /^https:\/\//i.test(d.download_url) ? d.download_url : null;
+      // Le fichier vient uniquement du serveur des licences (kmcpg.net) : tout autre lien est ignoré.
+      var url = null;
+      try {
+        var u = new URL(String(d.download_url || ''));
+        var base = new URL(API_BASE).hostname.replace(/^www\./, '');
+        if (u.protocol === 'https:' && (u.hostname === base || u.hostname.slice(-base.length - 1) === '.' + base)) url = u.href;
+      } catch (e) {}
       var fileLine = $('[data-ok-file]', ok), link = $('[data-ok-link]', ok);
       if (d.filename) fileLine.textContent = fmt(T.okFile, { file: d.filename, v: d.version || '' }).replace(' ()', '');
+      if (d.license_sent === false && T.okNoMail) fileLine.textContent += ' ' + T.okNoMail;
       if (url) {
         link.href = url;
-        setTimeout(function () { location.href = url; }, 600);
+        location.href = url; // téléchargement direct : la réponse est une pièce jointe, la page reste affichée
       } else {
         link.parentNode.hidden = true;
         if (d.mock) fileLine.textContent += ' ' + T.okMock;
