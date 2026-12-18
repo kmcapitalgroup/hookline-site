@@ -176,8 +176,8 @@
   function fakeResponse(status, body) { return { status: status, ok: status >= 200 && status < 300, json: function () { return Promise.resolve(body); } }; }
 
   function getProduct() {
-    if (MOCK === 'open') return delay(400, { free_quota: 300, free_remaining: 117 });
-    if (MOCK === 'full') return delay(400, { free_quota: 300, free_remaining: 0 });
+    if (MOCK === 'open') return delay(400, { free_quota: 500, free_remaining: 117 });
+    if (MOCK === 'full') return delay(400, { free_quota: 500, free_remaining: 0 });
     if (MOCK === 'error') return delay(400).then(function () { throw new Error('mock'); });
     return timeoutFetch(API_BASE + '/api/v1/products/hookline', { headers: { Accept: 'application/json' } }, 8000)
       .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
