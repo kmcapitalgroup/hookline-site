@@ -29,7 +29,7 @@ window.HOOKLINE_CONFIG = {
 
 - `GET {API_BASE}/api/v1/products/hookline` → `free_quota`, `free_remaining` (ou `null` si illimité) : compteur « N licences Fondateur gratuites restantes sur Q » et barre de progression. Serveur injoignable : « places limitées », sans chiffre.
 - `POST {API_BASE}/api/v1/products/hookline/download` avec `{email, platform: "mac"|"win", lang: "fr"|"en", consent: true, website: ""}` (`website` est un piège à robots, toujours vide) :
-  - `200` → `download_url` (https) : le téléchargement démarre, « Votre licence a été envoyée par e-mail » et étapes suivantes ;
+  - `200` → `download_url` (https, uniquement sur le domaine de `API_BASE`) : le téléchargement démarre aussitôt sur la page, le fichier vient de kmcpg.net (jamais par e-mail ; seule une copie de la clé part par e-mail, `license_sent: false` si elle n’a pas pu partir) ;
   - `409 free_quota_reached` → état « complet » : licence à vie et abonnement, lien vers `PRODUCT_URL` ;
   - `404 platform_unavailable` → « Windows alpha bientôt » ;
   - `422` → erreurs par champ (`errors.email`, `errors.platform`, `errors.consent`) ; `429` → trop de tentatives.
