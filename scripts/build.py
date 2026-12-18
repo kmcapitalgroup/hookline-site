@@ -149,7 +149,7 @@ FR = dict(
     q2='Que se passe-t-il quand les licences gratuites sont toutes attribuées ?',
     a2='Le téléchargement reste ouvert, mais l’app ne propose plus de licence gratuite. Hookline reste disponible avec la licence à vie (149 €, au prix de lancement de 79 € pour les 500 premières licences à vie vendues) ou avec l’abonnement (9 € par mois ou 69 € par an).',
     q3='Mes vidéos sont-elles envoyées sur Internet ?',
-    a3='Non. Le montage, la transcription (whisper.cpp) et la détection des visages se font sur votre ordinateur. Sans action de votre part, Hookline ne contacte que kmcpg.net, pour la licence et les mises à jour.',
+    a3='Non. Le montage, la transcription (whisper.cpp) et la détection des visages se font sur votre ordinateur. Sans action de votre part, Hookline ne contacte que kmcpg.net, pour la licence et les mises à jour. Si vous cochez « Envoyer les rapports de plantage » (désactivé par défaut, au premier lancement ou dans Réglages > Général), un rapport technique sans vidéo, nom de fichier, chemin ni email part via kmcpg.net vers Sentry, hébergé dans l’Union européenne.',
     q4='Faut-il une connexion permanente ?',
     a4='Non. Hookline fonctionne hors ligne, avec 14 jours de tolérance après la dernière vérification de licence réussie.',
     q5='Où sont stockées mes clés fal.ai et ElevenLabs ?',
@@ -308,7 +308,7 @@ EN = dict(
     q2='What happens once every free license is claimed?',
     a2='Downloads stay open, but the app no longer offers a free license. Hookline stays available with the lifetime license (€149, at a launch price of €79 for the first 500 lifetime licenses sold) or with the subscription (€9 per month or €69 per year).',
     q3='Are my videos sent online?',
-    a3='No. Editing, transcription (whisper.cpp) and face detection run on your computer. Unless you act, Hookline only contacts kmcpg.net, for the license and updates.',
+    a3='No. Editing, transcription (whisper.cpp) and face detection run on your computer. Unless you act, Hookline only contacts kmcpg.net, for the license and updates. If you tick “Send crash reports” (off by default, at first launch or in Settings > General), a technical report with no video, file name, path or email goes through kmcpg.net to Sentry, hosted in the European Union.',
     q4='Do I need to stay online?',
     a4='No. Hookline works offline, with a 14-day grace period after the last successful license check.',
     q5='Where are my fal.ai and ElevenLabs keys stored?',
@@ -436,7 +436,8 @@ LEGAL_FR = '''<p class="fine">Page provisoire : les informations entre crochets 
 <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2 id="donnees">Données personnelles</h2>
 <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. La langue choisie est retenue dans le stockage local du navigateur, sans être transmise. Les polices sont hébergées sur le site même.</p>
-<p>Le téléchargement ne demande aucune donnée. L’adresse email saisie dans l’app pour créer votre compte est envoyée à kmcpg.net (KM Capital Group) pour gérer votre licence. [Durée de conservation, base légale et contact pour exercer vos droits d’accès, de rectification et d’effacement à compléter.]</p>
+<p>Le téléchargement ne demande aucune donnée. L’adresse email saisie dans l’app pour créer votre compte est envoyée à kmcpg.net (KM Capital Group) pour gérer votre licence.</p>
+<p>Rapports de plantage : facultatifs et désactivés par défaut. Si vous les activez dans l’app, les rapports techniques d’erreur (version de l’app, système, trace de l’erreur) passent par kmcpg.net puis sont hébergés par Sentry (Functional Software, Inc.) dans l’Union européenne. Ils ne contiennent ni vidéo, ni capture d’écran, ni nom de fichier, ni chemin, ni email, ni nom d’ordinateur. Vous pouvez les désactiver à tout moment dans Réglages > Général. [Durée de conservation, base légale et contact pour exercer vos droits d’accès, de rectification et d’effacement à compléter.]</p>
 <h2>Propriété intellectuelle</h2>
 <p>Hookline et son logo appartiennent à KM Capital Group. Polices Inter et Inter Tight sous licence SIL Open Font License 1.1.</p>'''
 
@@ -447,7 +448,8 @@ LEGAL_EN = '''<p class="fine">Draft page: the details in brackets must be comple
 <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 <h2 id="data">Personal data</h2>
 <p>This site sets no cookies and uses no analytics. Your language choice is kept in your browser’s local storage and never sent anywhere. Fonts are hosted on the site itself.</p>
-<p>Downloading asks for no data. The email address you enter in the app to create your account is sent to kmcpg.net (KM Capital Group) to manage your license. [Retention period, legal basis and contact for access, correction and deletion requests to be completed.]</p>
+<p>Downloading asks for no data. The email address you enter in the app to create your account is sent to kmcpg.net (KM Capital Group) to manage your license.</p>
+<p>Crash reports: optional and off by default. If you turn them on in the app, technical error reports (app version, system, error trace) go through kmcpg.net and are then hosted by Sentry (Functional Software, Inc.) in the European Union. They contain no video, screenshot, file name, path, email or computer name. You can turn them off at any time in Settings > General. [Retention period, legal basis and contact for access, correction and deletion requests to be completed.]</p>
 <h2>Intellectual property</h2>
 <p>Hookline and its logo belong to KM Capital Group. Inter and Inter Tight fonts under the SIL Open Font License 1.1.</p>'''
 
