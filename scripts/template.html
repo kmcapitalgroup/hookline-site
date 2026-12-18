@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="{{lang}}" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta_title}}</title>
+  <meta name="description" content="{{meta_desc}}">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="canonical" href="{{url}}">
+  <link rel="alternate" hreflang="fr" href="{{site}}">
+  <link rel="alternate" hreflang="en" href="{{site}}en/">
+  <link rel="alternate" hreflang="x-default" href="{{site}}">
+  <link rel="icon" href="{{base}}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="{{base}}assets/img/favicon.png" type="image/png" sizes="64x64">
+  <link rel="apple-touch-icon" href="{{base}}assets/img/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hookline">
+  <meta property="og:title" content="{{meta_title}}">
+  <meta property="og:description" content="{{og_desc}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{site}}assets/img/og-{{lang}}.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{og_alt}}">
+  <meta property="og:locale" content="{{locale}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@kmcpg">
+  <link rel="preload" href="{{base}}assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{base}}assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{base}}assets/style.css?v={{version}}">
+  <script>document.documentElement.classList.replace('no-js', 'js');</script>
+  {{redirect}}
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hookline","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13+ (Apple Silicon), Windows (alpha)","softwareVersion":"alpha","image":"{{site}}assets/img/og-{{lang}}.png","screenshot":"{{site}}assets/img/editeur.webp","description":"{{og_desc}}","url":"{{url}}","inLanguage":"{{lang}}","publisher":{"@type":"Organization","name":"KM Capital Group","url":"https://kmcpg.net"},"offers":[{"@type":"Offer","name":"{{p1_name}}","price":"0","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","description":"{{ld_offer}}","url":"{{url}}#telecharger"},{"@type":"Offer","name":"{{p2_name}}","price":"79","priceCurrency":"EUR","description":"{{p2_qual}}","url":"{{product}}"}]}</script>
+</head>
+<body>
+<a class="skip" href="#contenu">{{skip}}</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="Hookline">
+      <img src="{{base}}assets/img/favicon.svg" alt="" width="28" height="28">Hookline
+    </a>
+    <nav class="nav-links" aria-label="{{nav_label}}">
+      <a href="#montage">{{nav_edit}}</a>
+      <a href="#agents">{{nav_agents}}</a>
+      <a href="#live">{{nav_live}}</a>
+      <a href="#tarifs">{{nav_pricing}}</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="lang" href="{{alt_href}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}" data-lang="{{alt_lang}}" title="{{alt_title}}">{{alt_short}}</a>
+    <a class="btn btn-lime btn-sm" href="#telecharger" data-cta-free="nav">{{nav_download}}</a>
+  </div>
+  <div class="scrub" aria-hidden="true"><div class="scrub-segs"></div><i class="scrub-head"></i><span class="scrub-tc">00:00:00</span></div>
+</header>
+
+<main id="contenu">
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-kicker">{{hero_kicker}}</p>
+      <h1 class="kara" aria-label="{{hero_h1_plain}}">{{hero_h1}}</h1>
+      <p class="lead">{{hero_lead}}</p>
+      <div class="cta-row">
+        <a class="btn btn-lime" href="#telecharger" data-cta-free>{{cta_free}}</a>
+        <a class="btn btn-ghost" href="#montage">{{cta_tour}}</a>
+      </div>
+      <div class="slots slots-mini" data-slots>
+        <p class="slots-line"><span class="slots-dot" aria-hidden="true"></span><span data-slots-text>{{slots_fallback}}</span></p>
+        <div class="slots-bar" aria-hidden="true"><i data-slots-fill></i></div>
+      </div>
+      <p class="hero-note">{{hero_note}}</p>
+    </div>
+
+    <figure class="hero-demo">
+      <div class="screen">
+        <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+        <video id="hero-video" autoplay muted loop playsinline preload="metadata" width="900" height="562" poster="{{base}}assets/media/hero-poster.webp" aria-describedby="hero-cap">
+          <source src="{{base}}assets/media/hero.mp4" type="video/mp4">
+        </video>
+        <button class="vid-toggle" type="button" data-video="hero-video" data-play="{{vid_play}}" data-pause="{{vid_pause}}" aria-label="{{vid_pause}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <div class="klap-say" aria-hidden="true">
+        {{klap}}
+        <span class="bubble">{{klap_bubble}}</span>
+      </div>
+      <figcaption id="hero-cap">{{hero_cap}}</figcaption>
+    </figure>
+  </div>
+
+  <!-- Sommaire sous forme de timeline : chaque plan mène à une section. -->
+  <div class="wrap">
+    <nav class="tl" aria-label="{{tl_label}}">
+      <div class="tl-ruler" aria-hidden="true"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span><span>00:20</span><span>00:25</span></div>
+      <div class="tl-track"><span class="tl-name">{{tr_titles}}</span><div class="tl-lane"><a class="clip c-lilac" style="--x:0;--w:34" href="#montage">{{nav_edit}}</a><a class="clip c-lilac" style="--x:35;--w:16" href="#creer">{{tl_create}}</a></div></div>
+      <div class="tl-track"><span class="tl-name">{{tr_cams}}</span><div class="tl-lane"><a class="clip c-blue" style="--x:10;--w:28" href="#agents">{{nav_agents}}</a><a class="clip c-red" style="--x:52;--w:22" href="#live">{{nav_live}}</a></div></div>
+      <div class="tl-track"><span class="tl-name">{{tr_ai}}</span><div class="tl-lane"><a class="clip c-orange" style="--x:62;--w:18" href="#studio-ia">{{tl_studio}}</a></div></div>
+      <div class="tl-track"><span class="tl-name">{{tr_end}}</span><div class="tl-lane"><a class="clip c-lime" style="--x:75;--w:12" href="#tarifs">{{nav_pricing}}</a><a class="clip c-grey" style="--x:88;--w:12" href="#faq">FAQ</a></div></div>
+      <div class="tl-head" aria-hidden="true"></div>
+    </nav>
+  </div>
+</section>
+
+<section class="sec" id="montage" style="--tc:var(--lilac)">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>{{edit_h2}}</h2>
+      <p>{{edit_lead}}</p>
+    </header>
+
+    <div class="tour">
+      <div class="tour-tabs" role="tablist" aria-label="{{edit_h2}}">
+        <button role="tab" id="t1" aria-controls="tp" aria-selected="true" data-src="{{base}}assets/img/editeur.webp" data-alt="{{f1_alt}}"><b>{{f1_t}}</b><span>{{f1_d}}</span></button>
+        <button role="tab" id="t2" aria-controls="tp" aria-selected="false" tabindex="-1" data-src="{{base}}assets/img/silences-euh.webp" data-alt="{{f2_alt}}"><b>{{f2_t}}</b><span>{{f2_d}}</span></button>
+        <button role="tab" id="t3" aria-controls="tp" aria-selected="false" tabindex="-1" data-src="{{base}}assets/img/sous-titres.webp" data-alt="{{f3_alt}}"><b>{{f3_t}}</b><span>{{f3_d}}</span></button>
+        <button role="tab" id="t4" aria-controls="tp" aria-selected="false" tabindex="-1" data-src="{{base}}assets/img/titre-effet.webp" data-alt="{{f4_alt}}"><b>{{f4_t}}</b><span>{{f4_d}}</span></button>
+        <button role="tab" id="t5" aria-controls="tp" aria-selected="false" tabindex="-1" data-src="{{base}}assets/img/coach.webp" data-alt="{{f5_alt}}"><b>{{f5_t}}</b><span>{{f5_d}}</span></button>
+        <button role="tab" id="t6" aria-controls="tp" aria-selected="false" tabindex="-1" data-src="{{base}}assets/img/export.webp" data-alt="{{f6_alt}}"><b>{{f6_t}}</b><span>{{f6_d}}</span></button>
+      </div>
+      <div class="tour-panel" id="tp" role="tabpanel" aria-labelledby="t1" tabindex="0">
+        <div class="screen cutin"><img id="tour-img" src="{{base}}assets/img/editeur.webp" alt="{{f1_alt}}" width="1439" height="899" loading="lazy" decoding="async"></div>
+      </div>
+    </div>
+
+    <ul class="more">
+      <li><b>{{m1_t}}</b> {{m1_d}}</li>
+      <li><b>{{m2_t}}</b> {{m2_d}}</li>
+      <li><b>{{m3_t}}</b> {{m3_d}}</li>
+      <li><b>{{m4_t}}</b> {{m4_d}}</li>
+      <li><b>{{m5_t}}</b> {{m5_d}}</li>
+      <li><b>{{m6_t}}</b> {{m6_d}}</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec voice" id="voix" style="--tc:var(--lime)">
+  <div class="wrap voice-grid">
+    <div class="klap-big" aria-hidden="true">{{klap}}</div>
+    <div>
+      <h2>{{voice_h2}}</h2>
+      <p class="sec-p">{{voice_lead}}</p>
+      <ul class="said" aria-label="{{voice_examples}}">
+        <li>{{v1}}</li><li>{{v2}}</li><li>{{v3}}</li><li>{{v4}}</li><li>{{v5}}</li>
+      </ul>
+      <p class="fine">{{voice_fine}}</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="agents" style="--tc:var(--blue)">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>{{ag_h2}}</h2>
+      <p>{{ag_lead}}</p>
+    </header>
+    <div class="agents-grid">
+      <figure class="ag-demo">
+        <div class="screen cutin">
+          <video id="agent-video" autoplay muted loop playsinline preload="none" width="900" height="562" poster="{{base}}assets/media/agent-en-direct-poster.webp" aria-describedby="ag-cap">
+            <source src="{{base}}assets/media/agent-en-direct.mp4" type="video/mp4">
+          </video>
+          <button class="vid-toggle" type="button" data-video="agent-video" data-play="{{vid_play}}" data-pause="{{vid_pause}}" aria-label="{{vid_pause}}">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
+          </button>
+        </div>
+        <figcaption id="ag-cap">{{ag_cap}}</figcaption>
+      </figure>
+      <div class="ag-side">
+        <ul class="checks">
+          <li>{{ag1}}</li><li>{{ag2}}</li><li>{{ag3}}</li><li>{{ag4}}</li>
+        </ul>
+        <div class="rpc" role="group" aria-label="{{rpc_label}}">
+          <p class="rpc-h">{{rpc_label}}</p>
+<pre><code><span class="k">→</span> remove_silences {"minGap":0.5}
+<span class="k">←</span> {"ok":true,"durationBefore":19.767,
+   "duration":12.938,"result":{"cut":5}}</code></pre>
+        </div>
+        <p class="works">{{ag_works}} <span>Claude Desktop</span> <span>Claude Code</span> <span>Codex</span> <span>Gemini CLI</span> <span>Cursor</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="creer" style="--tc:var(--lilac)">
+  <div class="wrap split">
+    <div>
+      <h2>{{cv_h2}}</h2>
+      <p class="sec-p">{{cv_lead}}</p>
+    </div>
+    <ol class="steps">
+      <li><b>{{cv1_t}}</b><span>{{cv1_d}}</span></li>
+      <li><b>{{cv2_t}}</b><span>{{cv2_d}}</span></li>
+      <li><b>{{cv3_t}}</b><span>{{cv3_d}}</span></li>
+      <li><b>{{cv4_t}}</b><span>{{cv4_d}}</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec live" id="live" style="--tc:var(--red)">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2><span class="onair" aria-hidden="true">{{onair}}</span>{{live_h2}}</h2>
+      <p>{{live_lead}}</p>
+    </header>
+    <figure class="live-shot">
+      <div class="screen cutin"><img src="{{base}}assets/img/live-studio.webp" alt="{{live_alt}}" width="1439" height="899" loading="lazy" decoding="async"></div>
+      <figcaption>{{live_cap}}</figcaption>
+    </figure>
+    <dl class="live-list">
+      <div><dt>{{l1_t}}</dt><dd>{{l1_d}}</dd></div>
+      <div><dt>{{l2_t}}</dt><dd>{{l2_d}}</dd></div>
+      <div><dt>{{l3_t}}</dt><dd>{{l3_d}}</dd></div>
+      <div><dt>{{l4_t}}</dt><dd>{{l4_d}}</dd></div>
+      <div><dt>{{l5_t}}</dt><dd>{{l5_d}}</dd></div>
+      <div><dt>{{l6_t}}</dt><dd>{{l6_d}}</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec studio" id="studio-ia" style="--tc:var(--orange)">
+  <div class="wrap split">
+    <div>
+      <p class="soon">{{soon}}</p>
+      <h2>{{st_h2}}</h2>
+      <p class="sec-p">{{st_lead}}</p>
+      <p class="fine">{{st_fine}}</p>
+    </div>
+    <ul class="st-list">
+      <li><b>{{s1_t}}</b><span>{{s1_d}}</span></li>
+      <li><b>{{s2_t}}</b><span>{{s2_d}}</span></li>
+      <li><b>{{s3_t}}</b><span>{{s3_d}}</span></li>
+      <li><b>{{s4_t}}</b><span>{{s4_d}}</span></li>
+      <li><b>{{s5_t}}</b><span>{{s5_d}}</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="tarifs" style="--tc:var(--lime)">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2>{{pr_h2}}</h2>
+      <p>{{pr_lead}}</p>
+    </header>
+    <div class="prices">
+      <article class="price is-main">
+        <h3>{{p1_name}}</h3>
+        <p class="amount">{{p1_amount}}</p>
+        <p class="qual">{{p1_qual}}</p>
+        <ul><li>{{p1_a}}</li><li>{{p1_b}}</li><li>{{p1_c}}</li></ul>
+        <a class="btn btn-lime" href="#telecharger" data-cta-free>{{p1_cta}}</a>
+      </article>
+      <article class="price">
+        <h3>{{p2_name}}</h3>
+        <p class="amount">79&nbsp;€</p>
+        <p class="qual">{{p2_qual}}</p>
+        <ul><li>{{p2_a}}</li><li>{{p2_b}}</li></ul>
+        <a class="btn btn-ghost" data-product href="{{product}}">{{p2_cta}}</a>
+      </article>
+      <article class="price">
+        <h3>{{p3_name}}</h3>
+        <p class="amount amount-soon">{{soon}}</p>
+        <p class="qual">{{p3_qual}}</p>
+        <ul><li>{{p3_a}}</li></ul>
+      </article>
+    </div>
+    <p class="fine center">{{pr_fine}}</p>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="--tc:var(--grey)">
+  <div class="wrap faq-wrap">
+    <h2>{{faq_h2}}</h2>
+    <div class="faq">
+      <details><summary>{{q1}}</summary><p>{{a1}}</p></details>
+      <details><summary>{{q2}}</summary><p>{{a2}}</p></details>
+      <details><summary>{{q3}}</summary><p>{{a3}}</p></details>
+      <details><summary>{{q4}}</summary><p>{{a4}}</p></details>
+      <details><summary>{{q5}}</summary><p>{{a5}}</p></details>
+      <details><summary>{{q6}}</summary><p>{{a6}}</p></details>
+      <details><summary>{{q7}}</summary><p>{{a7}}</p></details>
+      <details><summary>{{q8}}</summary><p>{{a8}}</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="sec dl" id="telecharger" style="--tc:var(--lime)" aria-labelledby="dl-h">
+  <div class="wrap dl-grid">
+    <div class="dl-intro">
+      <h2 id="dl-h">{{dl_h2}}</h2>
+      <p class="sec-p">{{dl_lead}}</p>
+      <div class="slots slots-big" data-slots>
+        <p class="slots-line"><span class="slots-dot" aria-hidden="true"></span><span data-slots-text>{{slots_fallback}}</span></p>
+        <div class="slots-bar" role="progressbar" aria-label="{{slots_bar_label}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-slots-progress><i data-slots-fill></i></div>
+        <p class="slots-sub" data-slots-sub>{{slots_sub}}</p>
+      </div>
+    </div>
+
+    <div class="dl-box" data-state="open">
+      <form class="dl-form" id="dl-form" novalidate>
+        <div class="field">
+          <label for="dl-email">{{f_email}}</label>
+          <input id="dl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email" placeholder="{{f_email_ph}}">
+          <p class="err" id="err-email" data-err="email"></p>
+        </div>
+        <fieldset class="field plat">
+          <legend>{{f_platform}}</legend>
+          <label><input type="radio" name="platform" value="mac" checked> <span>macOS <small>{{f_mac_note}}</small></span></label>
+          <label><input type="radio" name="platform" value="win"> <span>Windows <small>alpha</small></span></label>
+          <p class="err" data-err="platform"></p>
+        </fieldset>
+        <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="field consent">
+          <label><input type="checkbox" name="consent" id="dl-consent" required aria-describedby="err-consent dl-privacy"> <span>{{f_consent}}</span></label>
+          <p class="err" id="err-consent" data-err="consent"></p>
+          <p class="fine" id="dl-privacy">{{f_privacy}} <a href="{{base}}{{legal_href}}{{privacy_anchor}}">{{f_privacy_link}}</a></p>
+        </div>
+        <button class="btn btn-lime btn-block" type="submit">{{f_submit}}</button>
+        <p class="form-status" role="status" aria-live="polite" data-status></p>
+      </form>
+
+      <div class="dl-result dl-success" hidden tabindex="-1">
+        <h3>{{ok_h}}</h3>
+        <p data-ok-file>{{ok_p}}</p>
+        <ol class="how">
+          <li>{{ok1}}</li><li>{{ok2}}</li><li>{{ok3}}</li>
+        </ol>
+        <p class="fine">{{ok_manual}} <a data-ok-link href="#">{{ok_manual_link}}</a></p>
+      </div>
+
+      <div class="dl-result dl-full" hidden tabindex="-1">
+        <h3>{{full_h}}</h3>
+        <p>{{full_p}}</p>
+        <ul class="full-opts">
+          <li><b>{{p2_name}}</b> <span>79&nbsp;€ · {{p2_qual}}</span></li>
+          <li><b>{{p3_name}}</b> <span>{{p3_qual}} · {{soon}}</span></li>
+        </ul>
+        <a class="btn btn-lime" data-product href="{{product}}">{{full_cta}}</a>
+      </div>
+    </div>
+    <ol class="how dl-how">
+      <li>{{how1}}</li><li>{{how2}}</li><li>{{how3}}</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div>
+      <p class="brand"><img src="{{base}}assets/img/favicon.svg" alt="" width="22" height="22" loading="lazy">Hookline</p>
+      <p class="fine">{{ft_by}}</p>
+    </div>
+    <nav aria-label="{{ft_nav}}">
+      <a href="https://x.com/kmcpg">X (@kmcpg)</a>
+      <a href="https://kmcpg.net">{{ft_contact}}</a>
+      <a href="{{base}}{{legal_href}}">{{ft_legal}}</a>
+      <a href="{{alt_href}}" hreflang="{{alt_lang}}" lang="{{alt_lang}}" data-lang="{{alt_lang}}">{{alt_title}}</a>
+    </nav>
+  </div>
+  <p class="wrap fine copy">© <span data-year>2026</span> KM Capital Group. {{ft_rights}}</p>
+</footer>
+
+<script type="application/json" id="i18n">{{i18n_json}}</script>
+<script src="{{base}}assets/config.js?v={{version}}"></script>
+<script src="{{base}}assets/site.js?v={{version}}" defer></script>
+</body>
+</html>

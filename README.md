@@ -1,0 +1,57 @@
+# hookline-site
+
+Site public de **Hookline**, l’éditeur vidéo et studio live piloté à la voix et par les agents IA (KM Capital Group).
+Site statique (HTML, CSS, JS sans dépendance), servi tel quel par GitHub Pages : aucune étape de build.
+
+- Français : `/` — anglais : `/en/` (pages séparées, `hreflang`, sitemap avec alternates).
+- Les visiteurs dont le navigateur n’est pas en français sont envoyés sur `/en/`, sauf s’ils ont choisi une langue (lien FR/EN).
+
+## Publier avec GitHub Pages
+
+1. Pousser la branche `main`.
+2. Sur GitHub : **Settings → Pages → Build and deployment → Source : Deploy from a branch**, branche **`main`**, dossier **`/ (root)`**, puis **Save**.
+3. Le site est en ligne après une minute environ sur `https://kmcapitalgroup.github.io/hookline-site/`.
+
+Domaine personnalisé (plus tard) : ajouter un fichier `CNAME` contenant le domaine, le déclarer dans **Settings → Pages → Custom domain**, puis changer `SITE` et `BASE_PATH` (`'/'`) dans `scripts/build.py` et relancer le script.
+
+## Réglages
+
+`assets/config.js` est le seul fichier à modifier pour changer de serveur :
+
+```js
+window.HOOKLINE_CONFIG = {
+  API_BASE: 'https://kmcpg.net',                     // API des licences et téléchargements
+  PRODUCT_URL: 'https://kmcpg.net/produits/hookline' // licences payantes
+};
+```
+
+## Licence gratuite et téléchargement (API kmcpg.net)
+
+- `GET {API_BASE}/api/v1/products/hookline` → `free_quota`, `free_remaining` (ou `null` si illimité) : compteur « N licences Fondateur gratuites restantes sur Q » et barre de progression. Serveur injoignable : « places limitées », sans chiffre.
+- `POST {API_BASE}/api/v1/products/hookline/download` avec `{email, platform: "mac"|"win", lang: "fr"|"en", consent: true, website: ""}` (`website` est un piège à robots, toujours vide) :
+  - `200` → `download_url` (https) : le téléchargement démarre, « Votre licence a été envoyée par e-mail » et étapes suivantes ;
+  - `409 free_quota_reached` → état « complet » : licence à vie et abonnement, lien vers `PRODUCT_URL` ;
+  - `404 platform_unavailable` → « Windows alpha bientôt » ;
+  - `422` → erreurs par champ (`errors.email`, `errors.platform`, `errors.consent`) ; `429` → trop de tentatives.
+
+Le serveur doit autoriser l’origine du site en CORS (`https://kmcapitalgroup.github.io`, puis le domaine choisi) pour ces deux routes.
+
+### Démo sans serveur
+
+Ajouter à l’adresse : `?mock=open` (117 licences restantes sur 300, macOS réussit, Windows répond « bientôt »), `?mock=full` (complet) ou `?mock=error` (serveur injoignable).
+
+## Modifier les textes
+
+Les pages `index.html`, `en/index.html`, `mentions-legales/`, `en/legal/`, `404.html`, `sitemap.xml` et `robots.txt` sont générées par :
+
+```bash
+python3 scripts/build.py
+```
+
+Textes FR et EN : dictionnaires `FR` et `EN` dans `scripts/build.py` ; structure : `scripts/template.html`. Images de partage : `scripts/og.html`, rendues en PNG par `scripts/og.py` (Playwright).
+
+## Contenu
+
+- Captures et vidéos : vraies captures de l’app, reprises de `docs/media/` du dépôt `hookline` (converties en WebP / MP4).
+- Polices Inter et Inter Tight (SIL OFL 1.1, voir `assets/fonts/`), hébergées sur le site : aucun appel à un service tiers, aucun cookie, aucune mesure d’audience.
+- `mentions-legales/` : page provisoire, informations légales à compléter.
