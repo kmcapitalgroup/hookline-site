@@ -30,7 +30,7 @@
   <link rel="stylesheet" href="{{base}}assets/style.css?v={{version}}">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   {{redirect}}
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hookline","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13+ (Apple Silicon), Windows (alpha)","softwareVersion":"alpha","image":"{{site}}assets/img/og-{{lang}}.png","screenshot":"{{site}}assets/img/editeur.webp","description":"{{og_desc}}","url":"{{url}}","inLanguage":"{{lang}}","publisher":{"@type":"Organization","name":"KM Capital Group","url":"https://kmcpg.net"},"offers":[{"@type":"Offer","name":"{{p1_name}}","price":"0","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","description":"{{ld_offer}}","url":"{{url}}#telecharger"},{"@type":"Offer","name":"{{p2_name}}","price":"79","priceCurrency":"EUR","description":"{{p2_qual}}","url":"{{product}}"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hookline","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13+ (Apple Silicon), Windows (alpha)","softwareVersion":"alpha","image":"{{site}}assets/img/og-{{lang}}.png","screenshot":"{{site}}assets/img/editeur.webp","description":"{{og_desc}}","url":"{{url}}","inLanguage":"{{lang}}","publisher":{"@type":"Organization","name":"KM Capital Group","url":"https://kmcpg.net"},"offers":[{"@type":"Offer","name":"{{p1_name}}","price":"0","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","description":"{{ld_offer}}","url":"{{url}}#telecharger"},{"@type":"Offer","name":"{{p2_name}}","price":"79","priceCurrency":"EUR","description":"{{p2_ld}}","url":"{{product}}"},{"@type":"Offer","name":"{{p2_name}}","price":"149","priceCurrency":"EUR","description":"{{p2_ld_normal}}","url":"{{product}}"},{"@type":"Offer","name":"{{p3_ld_m}}","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"},"url":"{{product}}"},{"@type":"Offer","name":"{{p3_ld_y}}","price":"69","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"69","priceCurrency":"EUR","unitCode":"ANN"},"url":"{{product}}"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenu">{{skip}}</a>
@@ -253,16 +253,17 @@
       </article>
       <article class="price">
         <h3>{{p2_name}}</h3>
-        <p class="amount">79&nbsp;€</p>
+        <p class="amount"><span class="vh">{{p2_was_sr}} </span><del class="was">{{p2_was}}</del> <span class="vh">{{p2_now_sr}} </span>{{p2_amount}}</p>
         <p class="qual">{{p2_qual}}</p>
         <ul><li>{{p2_a}}</li><li>{{p2_b}}</li></ul>
         <a class="btn btn-ghost" data-product href="{{product}}">{{p2_cta}}</a>
       </article>
       <article class="price">
         <h3>{{p3_name}}</h3>
-        <p class="amount amount-soon">{{soon}}</p>
+        <p class="amount">{{p3_amount}} <span class="per">{{p3_per}}</span></p>
         <p class="qual">{{p3_qual}}</p>
-        <ul><li>{{p3_a}}</li></ul>
+        <ul><li>{{p3_a}}</li><li>{{p3_b}}</li></ul>
+        <a class="btn btn-ghost" data-product href="{{product}}">{{p3_cta}}</a>
       </article>
     </div>
     <p class="fine center">{{pr_fine}}</p>
@@ -333,8 +334,8 @@
         <h3>{{full_h}}</h3>
         <p>{{full_p}}</p>
         <ul class="full-opts">
-          <li><b>{{p2_name}}</b> <span>79&nbsp;€ · {{p2_qual}}</span></li>
-          <li><b>{{p3_name}}</b> <span>{{p3_qual}} · {{soon}}</span></li>
+          <li><b>{{p2_name}}</b> <span>{{full_p2}}</span></li>
+          <li><b>{{p3_name}}</b> <span>{{full_p3}}</span></li>
         </ul>
         <a class="btn btn-lime" data-product href="{{product}}">{{full_cta}}</a>
       </div>

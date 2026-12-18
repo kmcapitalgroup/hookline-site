@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kmcapitalgroup.github.io/hookline-site/'  # à changer si un domaine est choisi
 BASE_PATH = '/hookline-site/'  # chemin du site sur le serveur (pour 404.html) ; '/' avec un domaine
-VERSION = '20261218b'
+VERSION = '20261218c'
 
 # Les adresses viennent de assets/config.js (source unique, lue aussi par le navigateur).
 _cfg = (ROOT / 'assets/config.js').read_text(encoding='utf-8')
@@ -129,17 +129,21 @@ FR = dict(
     p1_name='Licence Fondateur', p1_amount='Gratuite', p1_qual='À vie, en nombre limité',
     p1_a='Toutes les fonctions de montage et de live', p1_b='Agents IA par MCP', p1_c='Envoyée par email avec le téléchargement',
     p1_cta='Obtenir ma licence gratuite',
-    p2_name='Licence à vie', p2_qual='prix de lancement, pour les 500 premières',
+    p2_name='Licence à vie', p2_qual='Prix de lancement pour les 500 premières, puis 149 €',
+    p2_amount='79 €', p2_was='149 €', p2_was_sr='Prix normal :', p2_now_sr='prix de lancement :',
+    p2_ld='Prix de lancement pour les 500 premières licences à vie', p2_ld_normal='Prix normal de la licence à vie',
     p2_a='Un paiement, Hookline pour toujours', p2_b='Quand les licences Fondateur sont épuisées',
     p2_cta='Voir les licences payantes',
-    p3_name='Abonnement', p3_qual='Mensuel ou annuel',
-    p3_a='Prix annoncés au lancement',
+    p3_name='Abonnement', p3_amount='9 €', p3_per='/ mois', p3_qual='ou 69 € par an',
+    p3_a='Payez au mois ou à l’année', p3_b='Toutes les fonctions de montage et de live',
+    p3_cta='Voir l’abonnement', p3_ld_m='Abonnement mensuel', p3_ld_y='Abonnement annuel',
+    full_p2='79 € pour les 500 premières, puis 149 €', full_p3='9 € par mois ou 69 € par an',
     pr_fine='Le Studio IA, optionnel, utilise vos propres comptes fal.ai et ElevenLabs, facturés par ces services.',
     faq_h2='Questions fréquentes',
     q1='Pourquoi faut-il une licence, même gratuite ?',
     a1='La licence active Hookline sur vos ordinateurs (jusqu’à 3 Mac). Les licences Fondateur sont gratuites à vie, mais leur nombre est limité : le compteur de cette page indique combien il en reste.',
     q2='Que se passe-t-il quand les licences gratuites sont toutes attribuées ?',
-    a2='Le téléchargement gratuit ferme sur ce site. Hookline reste disponible avec la licence à vie (79 € pour les 500 premières, prix de lancement) ou avec l’abonnement mensuel ou annuel, bientôt disponible.',
+    a2='Le téléchargement gratuit ferme sur ce site. Hookline reste disponible avec la licence à vie (149 €, au prix de lancement de 79 € pour les 500 premières) ou avec l’abonnement (9 € par mois ou 69 € par an).',
     q3='Mes vidéos sont-elles envoyées sur Internet ?',
     a3='Non. Le montage, la transcription (whisper.cpp) et la détection des visages se font sur votre ordinateur. Sans action de votre part, Hookline ne contacte que kmcpg.net, pour la licence et les mises à jour.',
     q4='Faut-il une connexion permanente ?',
@@ -279,17 +283,21 @@ EN = dict(
     p1_name='Founder license', p1_amount='Free', p1_qual='For life, limited number',
     p1_a='Every editing and live feature', p1_b='AI agents through MCP', p1_c='Emailed to you with the download',
     p1_cta='Get my free license',
-    p2_name='Lifetime license', p2_qual='launch price, for the first 500',
+    p2_name='Lifetime license', p2_qual='Launch price for the first 500, then €149',
+    p2_amount='€79', p2_was='€149', p2_was_sr='Regular price:', p2_now_sr='launch price:',
+    p2_ld='Launch price for the first 500 lifetime licenses', p2_ld_normal='Regular price of the lifetime license',
     p2_a='Pay once, keep Hookline forever', p2_b='Once the Founder licenses are gone',
     p2_cta='See paid licenses',
-    p3_name='Subscription', p3_qual='Monthly or yearly',
-    p3_a='Prices announced at launch',
+    p3_name='Subscription', p3_amount='€9', p3_per='/ month', p3_qual='or €69 per year',
+    p3_a='Pay monthly or yearly', p3_b='Every editing and live feature',
+    p3_cta='See the subscription', p3_ld_m='Monthly subscription', p3_ld_y='Yearly subscription',
+    full_p2='€79 for the first 500, then €149', full_p3='€9 per month or €69 per year',
     pr_fine='The optional AI Studio uses your own fal.ai and ElevenLabs accounts, billed by those services.',
     faq_h2='Questions',
     q1='Why do I need a license, even a free one?',
     a1='The license activates Hookline on your computers (up to 3 Macs). Founder licenses are free for life, but their number is limited: the counter on this page shows how many are left.',
     q2='What happens once every free license is claimed?',
-    a2='Free downloads close on this site. Hookline stays available with the lifetime license (€79 for the first 500, launch price) or with the monthly or yearly subscription, coming soon.',
+    a2='Free downloads close on this site. Hookline stays available with the lifetime license (€149, at a launch price of €79 for the first 500) or with the subscription (€9 per month or €69 per year).',
     q3='Are my videos sent online?',
     a3='No. Editing, transcription (whisper.cpp) and face detection run on your computer. Unless you act, Hookline only contacts kmcpg.net, for the license and updates.',
     q4='Do I need to stay online?',
@@ -357,6 +365,7 @@ NNBSP = '\u202f'
 def _fr(s):
     # Espaces insécables de la typographie française : « mot », a : b, quoi ?
     s = s.replace('« ', '«' + NBSP).replace(' »', NBSP + '»')
+    s = re.sub(r'(\d) €', r'\1' + NBSP + '€', s)
     return re.sub(r' ([:;?!])', NNBSP + r'\1', s)
 
 

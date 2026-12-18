@@ -230,6 +230,9 @@ figcaption { margin-top: 14px; font-size: .88rem; color: var(--muted); line-heig
 .price h3 { font-size: 1.1rem; color: var(--text-3); }
 .amount { font: 900 clamp(2.2rem, 4vw, 3rem)/1 var(--font-tight); color: var(--text); letter-spacing: -.03em; margin-top: 6px; }
 .amount-soon { color: var(--muted); font-size: clamp(1.8rem, 3vw, 2.2rem); }
+.amount .was { color: var(--muted); font-size: .5em; font-weight: 700; letter-spacing: -.01em; text-decoration-thickness: 2px; margin-right: .2em; vertical-align: .35em; }
+.amount .per { color: var(--muted); font-size: .4em; font-weight: 700; letter-spacing: 0; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .qual { color: var(--body); font-size: .95rem; }
 .price ul { list-style: none; padding: 0; margin: 10px 0 18px; display: grid; gap: 8px; color: var(--text-3); font-size: .95rem; }
 .price li { padding-left: 18px; position: relative; }
