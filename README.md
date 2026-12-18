@@ -53,5 +53,6 @@ Textes FR et EN : dictionnaires `FR` et `EN` dans `scripts/build.py` ; structure
 ## Contenu
 
 - Captures et vidéos : vraies captures de l’app, reprises de `docs/media/` du dépôt `hookline` (converties en WebP / MP4).
+- Film de présentation (section « Hookline en 55 secondes ») : `assets/media/promo-fr.mp4` et `promo-en.mp4` (1280×720, H.264, environ 5 Mo) avec leurs affiches WebP. Lecture muette quand il est à l’écran, chargé seulement à ce moment-là, rien d’automatique si le mouvement est réduit ; « Regarder avec le son » repart du début avec le son. Les masters 1080p et 9:16 ne sont pas dans le dépôt.
 - Polices Inter et Inter Tight (SIL OFL 1.1, voir `assets/fonts/`), hébergées sur le site : aucun appel à un service tiers, aucun cookie, aucune mesure d’audience.
 - `mentions-legales/` : page provisoire, informations légales à compléter.

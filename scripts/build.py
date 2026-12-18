@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kmcapitalgroup.github.io/hookline-site/'  # à changer si un domaine est choisi
 BASE_PATH = '/hookline-site/'  # chemin du site sur le serveur (pour 404.html) ; '/' avec un domaine
-VERSION = '20261218d'
+VERSION = '20261218e'
 
 # Les adresses viennent de assets/config.js (source unique, lue aussi par le navigateur).
 _cfg = (ROOT / 'assets/config.js').read_text(encoding='utf-8')
@@ -61,6 +61,10 @@ FR = dict(
     slots_bar_label='Licences Fondateur déjà attribuées',
     slots_sub='Le téléchargement gratuit ferme quand toutes les licences Fondateur sont attribuées.',
     vid_play='Lire la vidéo', vid_pause='Mettre la vidéo en pause',
+    film_h2='Hookline en 55 secondes',
+    film_lead='Klap et les commandes vocales, les sous-titres karaoké, le coach, les agents IA et le studio live, en moins d’une minute.',
+    film_sound='Regarder avec le son',
+    film_cap='Film de présentation fait avec les vraies captures de l’app. Musique originale, sans voix off.',
     klap_bubble='« Sous-titres karaoké »',
     hero_cap='Capture réelle de l’app : un clic sur « Karaoké » ajoute des sous-titres animés à un Short 9:16 tiré d’un clip 16:9.',
     tl_label='Sommaire', tr_titles='Titres', tr_cams='Caméras', tr_ai='B-roll / IA', tr_end='Fin',
@@ -215,6 +219,10 @@ EN = dict(
     slots_bar_label='Founder licenses already claimed',
     slots_sub='Free downloads close once every Founder license is claimed.',
     vid_play='Play video', vid_pause='Pause video',
+    film_h2='Hookline in 55 seconds',
+    film_lead='Klap and voice commands, karaoke captions, the coach, AI agents and the live studio, in under a minute.',
+    film_sound='Watch with sound',
+    film_cap='Promo film made from real captures of the app (French interface). Original music, no voice-over.',
     klap_bubble='“Karaoke captions”',
     hero_cap='Real capture of the app (French interface): one click on “Karaoke” adds animated captions to a 9:16 Short made from a 16:9 clip.',
     tl_label='Contents', tr_titles='Titles', tr_cams='Cameras', tr_ai='B-roll / AI', tr_end='End',

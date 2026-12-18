@@ -103,6 +103,30 @@
   </div>
 </section>
 
+<section class="sec film" id="film" style="--tc:var(--lime)" aria-labelledby="film-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="film-h">{{film_h2}}</h2>
+      <p>{{film_lead}}</p>
+    </header>
+    <figure class="film-fig">
+      <div class="screen film-screen">
+        <video id="film-video" muted loop playsinline preload="none" width="1280" height="720" poster="{{base}}assets/media/promo-{{lang}}-poster.webp" aria-describedby="film-cap">
+          <source src="{{base}}assets/media/promo-{{lang}}.mp4" type="video/mp4">
+        </video>
+        <button class="film-sound" type="button" data-film-sound data-video="film-video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>{{film_sound}}</span>
+        </button>
+        <button class="vid-toggle" type="button" data-video="film-video" data-play="{{vid_play}}" data-pause="{{vid_pause}}" aria-label="{{vid_play}}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <figcaption id="film-cap">{{film_cap}}</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="sec" id="montage" style="--tc:var(--lilac)">
   <div class="wrap">
     <header class="sec-head">

@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@kmcpg">
   <link rel="preload" href="../assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/style.css?v=20261218d">
+  <link rel="stylesheet" href="../assets/style.css?v=20261218e">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Hookline","applicationCategory":"MultimediaApplication","operatingSystem":"macOS 13+ (Apple Silicon), Windows (alpha)","softwareVersion":"alpha","image":"https://kmcapitalgroup.github.io/hookline-site/assets/img/og-en.png","screenshot":"https://kmcapitalgroup.github.io/hookline-site/assets/img/editeur.webp","description":"Edit Shorts, podcasts and documentaries, run a live studio, and plug in AI agents (Claude, Codex, Gemini) through MCP. Limited free Founder licenses.","url":"https://kmcapitalgroup.github.io/hookline-site/en/","inLanguage":"en","publisher":{"@type":"Organization","name":"KM Capital Group","url":"https://kmcpg.net"},"offers":[{"@type":"Offer","name":"Founder license","price":"0","priceCurrency":"EUR","availability":"https://schema.org/LimitedAvailability","description":"Free lifetime Founder license, limited to 500 licenses","url":"https://kmcapitalgroup.github.io/hookline-site/en/#telecharger"},{"@type":"Offer","name":"Lifetime license","price":"79","priceCurrency":"EUR","description":"Launch price for the first 500 lifetime licenses","url":"https://kmcpg.net/produits/hookline"},{"@type":"Offer","name":"Lifetime license","price":"149","priceCurrency":"EUR","description":"Regular price of the lifetime license","url":"https://kmcpg.net/produits/hookline"},{"@type":"Offer","name":"Monthly subscription","price":"9","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"9","priceCurrency":"EUR","unitCode":"MON"},"url":"https://kmcpg.net/produits/hookline"},{"@type":"Offer","name":"Yearly subscription","price":"69","priceCurrency":"EUR","priceSpecification":{"@type":"UnitPriceSpecification","price":"69","priceCurrency":"EUR","unitCode":"ANN"},"url":"https://kmcpg.net/produits/hookline"}]}</script>
@@ -112,6 +112,30 @@
       <div class="tl-track"><span class="tl-name">End</span><div class="tl-lane"><a class="clip c-lime" style="--x:75;--w:12" href="#tarifs">Pricing</a><a class="clip c-grey" style="--x:88;--w:12" href="#faq">FAQ</a></div></div>
       <div class="tl-head" aria-hidden="true"></div>
     </nav>
+  </div>
+</section>
+
+<section class="sec film" id="film" style="--tc:var(--lime)" aria-labelledby="film-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="film-h">Hookline in 55 seconds</h2>
+      <p>Klap and voice commands, karaoke captions, the coach, AI agents and the live studio, in under a minute.</p>
+    </header>
+    <figure class="film-fig">
+      <div class="screen film-screen">
+        <video id="film-video" muted loop playsinline preload="none" width="1280" height="720" poster="../assets/media/promo-en-poster.webp" aria-describedby="film-cap">
+          <source src="../assets/media/promo-en.mp4" type="video/mp4">
+        </video>
+        <button class="film-sound" type="button" data-film-sound data-video="film-video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Watch with sound</span>
+        </button>
+        <button class="vid-toggle" type="button" data-video="film-video" data-play="Play video" data-pause="Pause video" aria-label="Play video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <figcaption id="film-cap">Promo film made from real captures of the app (French interface). Original music, no voice-over.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -389,7 +413,7 @@
 </footer>
 
 <script type="application/json" id="i18n">{"slotsLeft": {"one": "{n} free Founder license left out of {q}", "other": "{n} free Founder licenses left out of {q}"}, "slotsUnlimited": "Free licenses available", "slotsFull": "Free Founder licenses: all claimed", "slotsSub": "{t} already claimed. Free downloads close when none are left.", "slotsFallback": "500 free Founder licenses: limited spots", "slotsSubFull": "Every Founder license has been claimed: free downloads are closed.", "ctaFull": "See licenses", "ctaFullNav": "Licenses", "sending": "Sending…", "errEmail": "Enter a valid email address, for example you@example.com.", "errConsent": "Tick the box so we can create your license.", "errPlatform": "Choose macOS or Windows.", "errWinSoon": "Windows alpha coming soon: this build isn’t released yet. Choose macOS or come back a little later.", "errRate": "Too many attempts. Wait a few minutes, then try again.", "errNetwork": "The license server isn’t responding. Check your connection and try again.", "errServer": "The license server returned an error. Try again in a moment.", "okFile": "The download of {file} ({v}) is starting.", "okMock": "Demo: no file is downloaded.", "play": "Play video", "pause": "Pause video", "klapLines": ["“cut here”", "“remove the silences”", "“put her name at the bottom”", "“slow zoom”", "“lower the music”"]}</script>
-<script src="../assets/config.js?v=20261218d"></script>
-<script src="../assets/site.js?v=20261218d" defer></script>
+<script src="../assets/config.js?v=20261218e"></script>
+<script src="../assets/site.js?v=20261218e" defer></script>
 </body>
 </html>

@@ -63,6 +63,21 @@
     sync();
   });
 
+  /* Film : « Regarder avec le son » repart du début, son activé, commandes du navigateur */
+  $$('[data-film-sound]').forEach(function (btn) {
+    var v = document.getElementById(btn.dataset.video);
+    if (!v) return;
+    btn.addEventListener('click', function () {
+      v.dataset.user = 'play';
+      v.muted = false; v.loop = false; v.controls = true;
+      try { v.currentTime = 0; } catch (e) {}
+      v.play().catch(function () {});
+      btn.hidden = true;
+      var tg = v.parentNode.querySelector('.vid-toggle'); if (tg) tg.hidden = true;
+      v.focus();
+    });
+  });
+
   /* Klap répète des phrases de retours à la voix */
   var bubble = $('.klap-say .bubble');
   var said = $$('.said li');

@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@kmcpg">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261218d">
+  <link rel="stylesheet" href="assets/style.css?v=20261218e">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script>
     try {
@@ -116,6 +116,30 @@
       <div class="tl-track"><span class="tl-name">Fin</span><div class="tl-lane"><a class="clip c-lime" style="--x:75;--w:12" href="#tarifs">Tarifs</a><a class="clip c-grey" style="--x:88;--w:12" href="#faq">FAQ</a></div></div>
       <div class="tl-head" aria-hidden="true"></div>
     </nav>
+  </div>
+</section>
+
+<section class="sec film" id="film" style="--tc:var(--lime)" aria-labelledby="film-h">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 id="film-h">Hookline en 55 secondes</h2>
+      <p>Klap et les commandes vocales, les sous-titres karaoké, le coach, les agents IA et le studio live, en moins d’une minute.</p>
+    </header>
+    <figure class="film-fig">
+      <div class="screen film-screen">
+        <video id="film-video" muted loop playsinline preload="none" width="1280" height="720" poster="assets/media/promo-fr-poster.webp" aria-describedby="film-cap">
+          <source src="assets/media/promo-fr.mp4" type="video/mp4">
+        </video>
+        <button class="film-sound" type="button" data-film-sound data-video="film-video">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>Regarder avec le son</span>
+        </button>
+        <button class="vid-toggle" type="button" data-video="film-video" data-play="Lire la vidéo" data-pause="Mettre la vidéo en pause" aria-label="Lire la vidéo">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+      <figcaption id="film-cap">Film de présentation fait avec les vraies captures de l’app. Musique originale, sans voix off.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -393,7 +417,7 @@
 </footer>
 
 <script type="application/json" id="i18n">{"slotsLeft": {"one": "{n} licence Fondateur gratuite restante sur {q}", "other": "{n} licences Fondateur gratuites restantes sur {q}"}, "slotsUnlimited": "Licences gratuites disponibles", "slotsFull": "Licences Fondateur gratuites : complet", "slotsSub": "{t} déjà attribuées. Le téléchargement gratuit ferme quand il n’en reste plus.", "slotsFallback": "500 licences Fondateur gratuites : places limitées", "slotsSubFull": "Toutes les licences Fondateur sont attribuées : le téléchargement gratuit est fermé.", "ctaFull": "Voir les licences", "ctaFullNav": "Licences", "sending": "Envoi en cours…", "errEmail": "Indiquez une adresse email valide, par exemple vous@exemple.fr.", "errConsent": "Cochez la case pour que nous puissions créer votre licence.", "errPlatform": "Choisissez macOS ou Windows.", "errWinSoon": "Windows alpha bientôt : cette version n’est pas encore publiée. Choisissez macOS ou revenez un peu plus tard.", "errRate": "Trop de tentatives. Patientez quelques minutes puis réessayez.", "errNetwork": "Le serveur des licences ne répond pas. Vérifiez votre connexion et réessayez.", "errServer": "Le serveur des licences a renvoyé une erreur. Réessayez dans un instant.", "okFile": "Le téléchargement de {file} ({v}) démarre.", "okMock": "Démo : aucun fichier n’est téléchargé.", "play": "Lire la vidéo", "pause": "Mettre la vidéo en pause", "klapLines": ["« coupe ici »", "« enlève les silences »", "« mets son nom en bas »", "« zoom lent »", "« baisse la musique »"]}</script>
-<script src="assets/config.js?v=20261218d"></script>
-<script src="assets/site.js?v=20261218d" defer></script>
+<script src="assets/config.js?v=20261218e"></script>
+<script src="assets/site.js?v=20261218e" defer></script>
 </body>
 </html>
