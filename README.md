@@ -28,11 +28,11 @@ window.HOOKLINE_CONFIG = {
 ## Licence gratuite et téléchargement (API kmcpg.net)
 
 - `GET {API_BASE}/api/v1/products/hookline` → `free_quota`, `free_remaining` (ou `null` si illimité) : compteur « N licences Fondateur gratuites restantes sur Q » et barre de progression. Serveur injoignable : « places limitées », sans chiffre.
-- `POST {API_BASE}/api/v1/products/hookline/download` avec `{email, platform: "mac"|"win", lang: "fr"|"en", consent: true, website: ""}` (`website` est un piège à robots, toujours vide) :
-  - `200` → `download_url` (https, uniquement sur le domaine de `API_BASE`) : le téléchargement démarre aussitôt sur la page, le fichier vient de kmcpg.net (jamais par e-mail ; seule une copie de la clé part par e-mail, `license_sent: false` si elle n’a pas pu partir) ;
-  - `409 free_quota_reached` → état « complet » : licence à vie et abonnement, lien vers `PRODUCT_URL` ;
+- `POST {API_BASE}/api/v1/products/hookline/download` avec `{platform: "mac"|"win", lang: "fr"|"en", website: ""}` (`website` est un piège à robots, toujours vide). Aucun e-mail n’est demandé ni envoyé : l’inscription et la licence Fondateur se font ensuite dans l’app, qui parle à kmcpg.net.
+  - `200` → `download_url` (https, uniquement sur le domaine de `API_BASE`) : le téléchargement démarre aussitôt sur la page, le fichier (la release publiée sur kmcpg.net depuis le back-office) vient de kmcpg.net ; `free_remaining` en plus ;
   - `404 platform_unavailable` → « Windows alpha bientôt » ;
-  - `422` → erreurs par champ (`errors.email`, `errors.platform`, `errors.consent`) ; `429` → trop de tentatives.
+  - `422` → erreur sur `errors.platform` ; `429` → trop de tentatives.
+- Licences Fondateur épuisées (`free_remaining: 0`) : le formulaire reste, avec l’encart des licences payantes (lien vers `PRODUCT_URL`).
 
 Le serveur doit autoriser l’origine du site en CORS (`https://kmcapitalgroup.github.io`, puis le domaine choisi) pour ces deux routes.
 

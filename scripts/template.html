@@ -324,11 +324,6 @@
 
     <div class="dl-box" data-state="open">
       <form class="dl-form" id="dl-form" novalidate>
-        <div class="field">
-          <label for="dl-email">{{f_email}}</label>
-          <input id="dl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email" placeholder="{{f_email_ph}}">
-          <p class="err" id="err-email" data-err="email"></p>
-        </div>
         <fieldset class="field plat">
           <legend>{{f_platform}}</legend>
           <label><input type="radio" name="platform" value="mac" checked> <span>macOS <small>{{f_mac_note}}</small></span></label>
@@ -336,11 +331,7 @@
           <p class="err" data-err="platform"></p>
         </fieldset>
         <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="field consent">
-          <label><input type="checkbox" name="consent" id="dl-consent" required aria-describedby="err-consent dl-privacy"> <span>{{f_consent}}</span></label>
-          <p class="err" id="err-consent" data-err="consent"></p>
-          <p class="fine" id="dl-privacy">{{f_privacy}} <a href="{{base}}{{legal_href}}{{privacy_anchor}}">{{f_privacy_link}}</a></p>
-        </div>
+        <p class="fine" id="dl-privacy">{{f_privacy}} <a href="{{base}}{{legal_href}}{{privacy_anchor}}">{{f_privacy_link}}</a></p>
         <button class="btn btn-lime btn-block" type="submit">{{f_submit}}</button>
         <p class="form-status" role="status" aria-live="polite" data-status></p>
       </form>

@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@kmcpg">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261218g">
+  <link rel="stylesheet" href="assets/style.css?v=20261218h">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script>
     try {
@@ -327,7 +327,7 @@
     <h2>Questions fréquentes</h2>
     <div class="faq">
       <details><summary>Pourquoi faut-il une licence, même gratuite ?</summary><p>La licence active Hookline sur vos ordinateurs (jusqu’à 3 Mac). Les 300 licences Fondateur sont gratuites à vie, mais il n’y en aura pas d’autres : le compteur de cette page indique combien il en reste.</p></details>
-      <details><summary>Que se passe-t-il quand les licences gratuites sont toutes attribuées ?</summary><p>Le téléchargement gratuit ferme sur ce site. Hookline reste disponible avec la licence à vie (149 €, au prix de lancement de 79 € pour les 500 premières licences à vie vendues) ou avec l’abonnement (9 € par mois ou 69 € par an).</p></details>
+      <details><summary>Que se passe-t-il quand les licences gratuites sont toutes attribuées ?</summary><p>Le téléchargement reste ouvert, mais l’app ne propose plus de licence gratuite. Hookline reste disponible avec la licence à vie (149 €, au prix de lancement de 79 € pour les 500 premières licences à vie vendues) ou avec l’abonnement (9 € par mois ou 69 € par an).</p></details>
       <details><summary>Mes vidéos sont-elles envoyées sur Internet ?</summary><p>Non. Le montage, la transcription (whisper.cpp) et la détection des visages se font sur votre ordinateur. Sans action de votre part, Hookline ne contacte que kmcpg.net, pour la licence et les mises à jour.</p></details>
       <details><summary>Faut-il une connexion permanente ?</summary><p>Non. Hookline fonctionne hors ligne, avec 14 jours de tolérance après la dernière vérification de licence réussie.</p></details>
       <details><summary>Où sont stockées mes clés fal.ai et ElevenLabs ?</summary><p>Uniquement sur votre ordinateur, chiffrées. Elles ne sont jamais écrites dans un projet, jamais affichées, et ne partent que vers le service concerné.</p></details>
@@ -342,21 +342,16 @@
   <div class="wrap dl-grid">
     <div class="dl-intro">
       <h2 id="dl-h">Votre licence gratuite et le téléchargement</h2>
-      <p class="sec-p">Hookline demande une licence pour fonctionner. Tant qu’il reste des licences Fondateur, elle est gratuite à vie : donnez votre email, le téléchargement démarre aussitôt sur cette page, depuis les serveurs kmcpg.net, et votre clé vous est aussi envoyée par email pour la garder.</p>
+      <p class="sec-p">Choisissez votre système : le téléchargement démarre aussitôt sur cette page, depuis les serveurs kmcpg.net. Vous créez ensuite votre compte dans l’app, et tant qu’il reste des licences Fondateur, la vôtre est gratuite à vie.</p>
       <div class="slots slots-big" data-slots>
         <p class="slots-line"><span class="slots-dot" aria-hidden="true"></span><span data-slots-text>300 licences Fondateur gratuites : places limitées</span></p>
         <div class="slots-bar" role="progressbar" aria-label="Licences Fondateur déjà attribuées" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-slots-progress><i data-slots-fill></i></div>
-        <p class="slots-sub" data-slots-sub>Le téléchargement gratuit ferme quand toutes les licences Fondateur sont attribuées.</p>
+        <p class="slots-sub" data-slots-sub>Les licences Fondateur sont attribuées dans l’app, à l’inscription, jusqu’à la dernière.</p>
       </div>
     </div>
 
     <div class="dl-box" data-state="open">
       <form class="dl-form" id="dl-form" novalidate>
-        <div class="field">
-          <label for="dl-email">Email</label>
-          <input id="dl-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="err-email" placeholder="vous@exemple.fr">
-          <p class="err" id="err-email" data-err="email"></p>
-        </div>
         <fieldset class="field plat">
           <legend>Système</legend>
           <label><input type="radio" name="platform" value="mac" checked> <span>macOS <small>Apple Silicon</small></span></label>
@@ -364,27 +359,23 @@
           <p class="err" data-err="platform"></p>
         </fieldset>
         <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
-        <div class="field consent">
-          <label><input type="checkbox" name="consent" id="dl-consent" required aria-describedby="err-consent dl-privacy"> <span>J’accepte que KM Capital Group utilise mon email pour créer ma licence et me l’envoyer.</span></label>
-          <p class="err" id="err-consent" data-err="consent"></p>
-          <p class="fine" id="dl-privacy">Votre email sert uniquement à votre licence. Pas de newsletter sans votre accord. <a href="mentions-legales/#donnees">Données personnelles</a></p>
-        </div>
+        <p class="fine" id="dl-privacy">Aucune donnée demandée pour télécharger. <a href="mentions-legales/#donnees">Données personnelles</a></p>
         <button class="btn btn-lime btn-block" type="submit">Télécharger Hookline</button>
         <p class="form-status" role="status" aria-live="polite" data-status></p>
       </form>
 
       <div class="dl-result dl-success" hidden tabindex="-1">
         <h3>Le téléchargement est lancé</h3>
-        <p data-ok-file>Le téléchargement de Hookline démarre. Votre clé de licence vous a aussi été envoyée par email.</p>
+        <p data-ok-file>Le téléchargement de Hookline démarre depuis kmcpg.net.</p>
         <ol class="how">
-          <li>Installez Hookline (sur Mac : glissez l’app dans Applications).</li><li>Ouvrez l’app.</li><li>Collez la clé reçue par email, ou connectez-vous avec la même adresse.</li>
+          <li>Installez Hookline (sur Mac : glissez l’app dans Applications).</li><li>Ouvrez l’app.</li><li>Créez votre compte dans l’app : votre licence Fondateur s’active.</li>
         </ol>
         <p class="fine">Le téléchargement ne démarre pas ? <a data-ok-link href="#">Télécharger Hookline</a></p>
       </div>
 
       <div class="dl-result dl-full" hidden tabindex="-1">
         <h3>Les licences gratuites sont toutes attribuées</h3>
-        <p>Merci à tous les Fondateurs. Le téléchargement gratuit est fermé ; Hookline reste disponible avec une licence payante.</p>
+        <p>Merci à tous les Fondateurs. Vous pouvez toujours télécharger Hookline : l’app vous propose une licence payante.</p>
         <ul class="full-opts">
           <li><b>Licence à vie</b> <span>79 € pour les 500 premières licences à vie vendues, puis 149 €</span></li>
           <li><b>Abonnement</b> <span>9 € par mois ou 69 € par an</span></li>
@@ -393,7 +384,7 @@
       </div>
     </div>
     <ol class="how dl-how">
-      <li>Indiquez votre email et votre système.</li><li>Le téléchargement démarre ici, depuis kmcpg.net ; la clé vous est aussi envoyée par email.</li><li>Ouvrez Hookline et collez la clé, ou connectez-vous avec votre email.</li>
+      <li>Choisissez macOS ou Windows.</li><li>Le téléchargement démarre ici, depuis kmcpg.net.</li><li>Ouvrez Hookline et créez votre compte : la licence Fondateur gratuite s’active tant qu’il en reste.</li>
     </ol>
   </div>
 </section>
@@ -416,8 +407,8 @@
   <p class="wrap fine copy">© <span data-year>2026</span> KM Capital Group. Tous droits réservés.</p>
 </footer>
 
-<script type="application/json" id="i18n">{"slotsLeft": {"one": "{n} licence Fondateur gratuite restante sur {q}", "other": "{n} licences Fondateur gratuites restantes sur {q}"}, "slotsUnlimited": "Licences gratuites disponibles", "slotsFull": "Licences Fondateur gratuites : complet", "slotsSub": "{t} déjà attribuées. Le téléchargement gratuit ferme quand il n’en reste plus.", "slotsFallback": "300 licences Fondateur gratuites : places limitées", "slotsSubFull": "Toutes les licences Fondateur sont attribuées : le téléchargement gratuit est fermé.", "ctaFull": "Voir les licences", "ctaFullNav": "Licences", "sending": "Envoi en cours…", "errEmail": "Indiquez une adresse email valide, par exemple vous@exemple.fr.", "errConsent": "Cochez la case pour que nous puissions créer votre licence.", "errPlatform": "Choisissez macOS ou Windows.", "errWinSoon": "Windows alpha bientôt : cette version n’est pas encore publiée. Choisissez macOS ou revenez un peu plus tard.", "errRate": "Trop de tentatives. Patientez quelques minutes puis réessayez.", "errNetwork": "Le serveur des licences ne répond pas. Vérifiez votre connexion et réessayez.", "errServer": "Le serveur des licences a renvoyé une erreur. Réessayez dans un instant.", "okFile": "Le téléchargement de {file} ({v}) démarre depuis kmcpg.net.", "okNoMail": "L’email avec la clé n’a pas pu partir : connectez-vous simplement dans l’app avec la même adresse.", "okMock": "Démo : aucun fichier n’est téléchargé.", "play": "Lire la vidéo", "pause": "Mettre la vidéo en pause", "klapLines": ["« coupe ici »", "« enlève les silences »", "« mets son nom en bas »", "« zoom lent »", "« baisse la musique »"]}</script>
-<script src="assets/config.js?v=20261218g"></script>
-<script src="assets/site.js?v=20261218g" defer></script>
+<script type="application/json" id="i18n">{"slotsLeft": {"one": "{n} licence Fondateur gratuite restante sur {q}", "other": "{n} licences Fondateur gratuites restantes sur {q}"}, "slotsUnlimited": "Licences gratuites disponibles", "slotsFull": "Licences Fondateur gratuites : complet", "slotsSub": "{t} déjà attribuées, dans l’app, à l’inscription.", "slotsFallback": "300 licences Fondateur gratuites : places limitées", "slotsSubFull": "Toutes les licences Fondateur sont attribuées : Hookline reste téléchargeable avec une licence payante.", "ctaFull": "Voir les licences", "ctaFullNav": "Licences", "sending": "Envoi en cours…", "errEmail": "Indiquez une adresse email valide, par exemple vous@exemple.fr.", "errConsent": "Cochez la case pour que nous puissions créer votre licence.", "errPlatform": "Choisissez macOS ou Windows.", "errWinSoon": "Windows alpha bientôt : cette version n’est pas encore publiée. Choisissez macOS ou revenez un peu plus tard.", "errRate": "Trop de tentatives. Patientez quelques minutes puis réessayez.", "errNetwork": "Le serveur des licences ne répond pas. Vérifiez votre connexion et réessayez.", "errServer": "Le serveur des licences a renvoyé une erreur. Réessayez dans un instant.", "okFile": "Le téléchargement de {file} ({v}) démarre depuis kmcpg.net.", "okNoMail": "L’email avec la clé n’a pas pu partir : connectez-vous simplement dans l’app avec la même adresse.", "okMock": "Démo : aucun fichier n’est téléchargé.", "play": "Lire la vidéo", "pause": "Mettre la vidéo en pause", "klapLines": ["« coupe ici »", "« enlève les silences »", "« mets son nom en bas »", "« zoom lent »", "« baisse la musique »"]}</script>
+<script src="assets/config.js?v=20261218h"></script>
+<script src="assets/site.js?v=20261218h" defer></script>
 </body>
 </html>
