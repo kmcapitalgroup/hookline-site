@@ -200,10 +200,9 @@
 
   function postDownload(body) {
     if (MOCK === 'error') return delay(700).then(function () { throw new Error('mock'); });
-    if (MOCK === 'full') return delay(700, fakeResponse(409, { reason: 'free_quota_reached', message: '' }));
     if (MOCK === 'open') {
       if (body.platform === 'win') return delay(700, fakeResponse(404, { reason: 'platform_unavailable' }));
-      return delay(900, fakeResponse(200, { download_url: null, platform: 'mac', version: '1.0.0-alpha', filename: 'Hookline.dmg', expires_at: null, license_sent: true, mock: true }));
+      return delay(900, fakeResponse(200, { download_url: null, platform: 'mac', version: '1.0.0-alpha', filename: 'Hookline.dmg', expires_at: null, free_remaining: 117, mock: true }));
     }
     return timeoutFetch(API_BASE + '/api/v1/products/hookline/download', {
       method: 'POST',
@@ -240,7 +239,6 @@
     });
     if (!box) return;
     box.dataset.state = 'full';
-    $('.dl-success', box).hidden = true;
     var full = $('.dl-full', box);
     full.hidden = false;
     return full;
@@ -272,7 +270,6 @@
   if (form) {
     var status = $('[data-status]', form);
     var submit = $('button[type="submit"]', form);
-    var email = form.elements.email;
 
     // Système détecté : Windows si le navigateur le dit, macOS sinon.
     var uaPlat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || '';
@@ -284,7 +281,7 @@
       var input = form.elements[name];
       if (input && input.setAttribute && !input.length) input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     }
-    function clearErrs() { ['email', 'platform', 'consent'].forEach(function (n) { setErr(n, ''); }); setStatus(''); }
+    function clearErrs() { ['platform'].forEach(function (n) { setErr(n, ''); }); setStatus(''); }
     function setStatus(msg, bad) { status.textContent = msg || ''; status.classList.toggle('bad', !!bad); }
     function busy(on) { submit.disabled = on; submit.setAttribute('aria-busy', String(on)); }
 
@@ -292,18 +289,13 @@
       e.preventDefault();
       clearErrs();
       var platEl = form.querySelector('input[name="platform"]:checked');
+      // Aucun email : on choisit son système, le téléchargement démarre ; l'inscription et la licence se font dans l'app.
       var body = {
-        email: (email.value || '').trim(),
         platform: platEl ? platEl.value : '',
         lang: lang,
-        consent: form.elements.consent.checked,
         website: form.elements.website.value || ''
       };
-      var first = null;
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) { setErr('email', T.errEmail); first = first || email; }
-      if (!body.platform) { setErr('platform', T.errPlatform); }
-      if (!body.consent) { setErr('consent', T.errConsent); first = first || form.elements.consent; }
-      if (first) { first.focus(); return; }
+      if (!body.platform) { setErr('platform', T.errPlatform); return; }
 
       busy(true); setStatus(T.sending);
       postDownload(body).then(function (r) {
@@ -318,7 +310,7 @@
           var errs = d.errors || {}, shown = false;
           Object.keys(errs).forEach(function (k) {
             var msg = [].concat(errs[k])[0];
-            if (['email', 'platform', 'consent'].indexOf(k) >= 0) { setErr(k, msg); shown = true; }
+            if (k === 'platform') { setErr(k, msg); shown = true; }
           });
           if (!shown) setStatus(d.message || T.errServer, true);
           return;
@@ -341,7 +333,6 @@
       } catch (e) {}
       var fileLine = $('[data-ok-file]', ok), link = $('[data-ok-link]', ok);
       if (d.filename) fileLine.textContent = fmt(T.okFile, { file: d.filename, v: d.version || '' }).replace(' ()', '');
-      if (d.license_sent === false && T.okNoMail) fileLine.textContent += ' ' + T.okNoMail;
       if (url) {
         link.href = url;
         location.href = url; // téléchargement direct : la réponse est une pièce jointe, la page reste affichée

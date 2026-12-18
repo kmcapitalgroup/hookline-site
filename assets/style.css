@@ -302,7 +302,8 @@ figcaption { margin-top: 14px; font-size: .88rem; color: var(--muted); line-heig
 .full-opts li { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 14px 16px; background: var(--surface-2); border: 1px solid var(--border-3); border-radius: 12px; }
 .full-opts b { color: var(--text); }
 .full-opts span { color: var(--body); }
-.dl-box[data-state="full"] .dl-form, .dl-box[data-state="done"] .dl-form { display: none; }
+.dl-box[data-state="done"] .dl-form { display: none; }
+.dl-box[data-state="full"] .dl-full { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--line, #24242b); }
 
 /* Pied de page */
 .foot { border-top: 1px solid var(--border); padding: 48px 0 32px; }

@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kmcapitalgroup.github.io/hookline-site/'  # à changer si un domaine est choisi
 BASE_PATH = '/hookline-site/'  # chemin du site sur le serveur (pour 404.html) ; '/' avec un domaine
-VERSION = '20261218g'
+VERSION = '20261218h'
 
 # Les adresses viennent de assets/config.js (source unique, lue aussi par le navigateur).
 _cfg = (ROOT / 'assets/config.js').read_text(encoding='utf-8')
@@ -59,7 +59,7 @@ FR = dict(
     hero_note='Mac Apple Silicon, Windows en alpha. Une licence gratuite est nécessaire pour utiliser Hookline.',
     slots_fallback='300 licences Fondateur gratuites : places limitées',
     slots_bar_label='Licences Fondateur déjà attribuées',
-    slots_sub='Le téléchargement gratuit ferme quand toutes les licences Fondateur sont attribuées.',
+    slots_sub='Les licences Fondateur sont attribuées dans l’app, à l’inscription, jusqu’à la dernière.',
     vid_play='Lire la vidéo', vid_pause='Mettre la vidéo en pause',
     film_h2='Hookline en une minute',
     film_lead='L’app en action : coupe à la voix, silences, sous-titres karaoké, coach, agent IA, studio live, puis l’activation de votre licence.',
@@ -147,7 +147,7 @@ FR = dict(
     q1='Pourquoi faut-il une licence, même gratuite ?',
     a1='La licence active Hookline sur vos ordinateurs (jusqu’à 3 Mac). Les 300 licences Fondateur sont gratuites à vie, mais il n’y en aura pas d’autres : le compteur de cette page indique combien il en reste.',
     q2='Que se passe-t-il quand les licences gratuites sont toutes attribuées ?',
-    a2='Le téléchargement gratuit ferme sur ce site. Hookline reste disponible avec la licence à vie (149 €, au prix de lancement de 79 € pour les 500 premières licences à vie vendues) ou avec l’abonnement (9 € par mois ou 69 € par an).',
+    a2='Le téléchargement reste ouvert, mais l’app ne propose plus de licence gratuite. Hookline reste disponible avec la licence à vie (149 €, au prix de lancement de 79 € pour les 500 premières licences à vie vendues) ou avec l’abonnement (9 € par mois ou 69 € par an).',
     q3='Mes vidéos sont-elles envoyées sur Internet ?',
     a3='Non. Le montage, la transcription (whisper.cpp) et la détection des visages se font sur votre ordinateur. Sans action de votre part, Hookline ne contacte que kmcpg.net, pour la licence et les mises à jour.',
     q4='Faut-il une connexion permanente ?',
@@ -161,19 +161,19 @@ FR = dict(
     q8='Hookline est-il disponible en anglais ?',
     a8='Oui. L’interface, les commandes vocales, la transcription et les tutoriels existent en français et en anglais, et se changent sans redémarrer.',
     dl_h2='Votre licence gratuite et le téléchargement',
-    dl_lead='Hookline demande une licence pour fonctionner. Tant qu’il reste des licences Fondateur, elle est gratuite à vie : donnez votre email, le téléchargement démarre aussitôt sur cette page, depuis les serveurs kmcpg.net, et votre clé vous est aussi envoyée par email pour la garder.',
-    how1='Indiquez votre email et votre système.', how2='Le téléchargement démarre ici, depuis kmcpg.net ; la clé vous est aussi envoyée par email.', how3='Ouvrez Hookline et collez la clé, ou connectez-vous avec votre email.',
+    dl_lead='Choisissez votre système : le téléchargement démarre aussitôt sur cette page, depuis les serveurs kmcpg.net. Vous créez ensuite votre compte dans l’app, et tant qu’il reste des licences Fondateur, la vôtre est gratuite à vie.',
+    how1='Choisissez macOS ou Windows.', how2='Le téléchargement démarre ici, depuis kmcpg.net.', how3='Ouvrez Hookline et créez votre compte : la licence Fondateur gratuite s’active tant qu’il en reste.',
     f_email='Email', f_email_ph='vous@exemple.fr', f_platform='Système', f_mac_note='Apple Silicon',
     f_consent='J’accepte que KM Capital Group utilise mon email pour créer ma licence et me l’envoyer.',
-    f_privacy='Votre email sert uniquement à votre licence. Pas de newsletter sans votre accord.',
+    f_privacy='Aucune donnée demandée pour télécharger.',
     f_privacy_link='Données personnelles', privacy_anchor='#donnees',
     f_submit='Télécharger Hookline',
     ok_h='Le téléchargement est lancé',
-    ok_p='Le téléchargement de Hookline démarre. Votre clé de licence vous a aussi été envoyée par email.',
-    ok1='Installez Hookline (sur Mac : glissez l’app dans Applications).', ok2='Ouvrez l’app.', ok3='Collez la clé reçue par email, ou connectez-vous avec la même adresse.',
+    ok_p='Le téléchargement de Hookline démarre depuis kmcpg.net.',
+    ok1='Installez Hookline (sur Mac : glissez l’app dans Applications).', ok2='Ouvrez l’app.', ok3='Créez votre compte dans l’app : votre licence Fondateur s’active.',
     ok_manual='Le téléchargement ne démarre pas ?', ok_manual_link='Télécharger Hookline',
     full_h='Les licences gratuites sont toutes attribuées',
-    full_p='Merci à tous les Fondateurs. Le téléchargement gratuit est fermé ; Hookline reste disponible avec une licence payante.',
+    full_p='Merci à tous les Fondateurs. Vous pouvez toujours télécharger Hookline : l’app vous propose une licence payante.',
     full_cta='Voir les licences payantes',
     ft_by='Une application KM Capital Group.', ft_nav='Liens', ft_contact='Contact',
     ft_legal='Mentions légales', legal_href='mentions-legales/', ft_rights='Tous droits réservés.',
@@ -182,9 +182,9 @@ FR = dict(
         slotsLeft={'one': '{n} licence Fondateur gratuite restante sur {q}', 'other': '{n} licences Fondateur gratuites restantes sur {q}'},
         slotsUnlimited='Licences gratuites disponibles',
         slotsFull='Licences Fondateur gratuites : complet',
-        slotsSub='{t} déjà attribuées. Le téléchargement gratuit ferme quand il n’en reste plus.',
+        slotsSub='{t} déjà attribuées, dans l’app, à l’inscription.',
         slotsFallback='300 licences Fondateur gratuites : places limitées',
-        slotsSubFull='Toutes les licences Fondateur sont attribuées : le téléchargement gratuit est fermé.',
+        slotsSubFull='Toutes les licences Fondateur sont attribuées : Hookline reste téléchargeable avec une licence payante.',
         ctaFull='Voir les licences', ctaFullNav='Licences',
         sending='Envoi en cours…',
         errEmail='Indiquez une adresse email valide, par exemple vous@exemple.fr.',
@@ -218,7 +218,7 @@ EN = dict(
     hero_note='Apple Silicon Macs, Windows in alpha. A free license is required to use Hookline.',
     slots_fallback='300 free Founder licenses: limited spots',
     slots_bar_label='Founder licenses already claimed',
-    slots_sub='Free downloads close once every Founder license is claimed.',
+    slots_sub='Founder licenses are given in the app, at sign-up, until the last one.',
     vid_play='Play video', vid_pause='Pause video',
     film_h2='Hookline in one minute',
     film_lead='The app in action: cutting by voice, silences, karaoke captions, the coach, an AI agent, the live studio, then activating your license.',
@@ -306,7 +306,7 @@ EN = dict(
     q1='Why do I need a license, even a free one?',
     a1='The license activates Hookline on your computers (up to 3 Macs). The 300 Founder licenses are free for life, and there will be no more: the counter on this page shows how many are left.',
     q2='What happens once every free license is claimed?',
-    a2='Free downloads close on this site. Hookline stays available with the lifetime license (€149, at a launch price of €79 for the first 500 lifetime licenses sold) or with the subscription (€9 per month or €69 per year).',
+    a2='Downloads stay open, but the app no longer offers a free license. Hookline stays available with the lifetime license (€149, at a launch price of €79 for the first 500 lifetime licenses sold) or with the subscription (€9 per month or €69 per year).',
     q3='Are my videos sent online?',
     a3='No. Editing, transcription (whisper.cpp) and face detection run on your computer. Unless you act, Hookline only contacts kmcpg.net, for the license and updates.',
     q4='Do I need to stay online?',
@@ -320,19 +320,19 @@ EN = dict(
     q8='Is Hookline available in English?',
     a8='Yes. The interface, voice commands, transcription and tutorials exist in French and English, and switch without a restart.',
     dl_h2='Your free license and download',
-    dl_lead='Hookline needs a license to run. While Founder licenses remain, yours is free for life: enter your email and the download starts right on this page, from the kmcpg.net servers; your key is also emailed to you so you can keep it.',
-    how1='Enter your email and your system.', how2='The download starts here, from kmcpg.net; your key is also emailed to you.', how3='Open Hookline and paste the key, or sign in with your email.',
+    dl_lead='Pick your system: the download starts right on this page, from the kmcpg.net servers. You then create your account in the app, and while Founder licenses remain, yours is free for life.',
+    how1='Choose macOS or Windows.', how2='The download starts here, from kmcpg.net.', how3='Open Hookline and create your account: the free Founder license activates while some remain.',
     f_email='Email', f_email_ph='you@example.com', f_platform='System', f_mac_note='Apple Silicon',
     f_consent='I agree that KM Capital Group uses my email to create my license and send it to me.',
-    f_privacy='Your email is only used for your license. No newsletter without your consent.',
+    f_privacy='No personal data needed to download.',
     f_privacy_link='Personal data', privacy_anchor='#data',
     f_submit='Download Hookline',
     ok_h='Your download has started',
-    ok_p='The Hookline download is starting. Your license key has also been emailed to you.',
-    ok1='Install Hookline (on a Mac: drag the app into Applications).', ok2='Open the app.', ok3='Paste the key from the email, or sign in with the same address.',
+    ok_p='The Hookline download is starting from kmcpg.net.',
+    ok1='Install Hookline (on a Mac: drag the app into Applications).', ok2='Open the app.', ok3='Create your account in the app: your Founder license activates.',
     ok_manual='Download not starting?', ok_manual_link='Download Hookline',
     full_h='Every free license has been claimed',
-    full_p='Thank you, Founders. Free downloads are closed; Hookline remains available with a paid license.',
+    full_p='Thank you, Founders. You can still download Hookline: the app offers a paid license.',
     full_cta='See paid licenses',
     ft_by='An app by KM Capital Group.', ft_nav='Links', ft_contact='Contact',
     ft_legal='Legal notice', legal_href='en/legal/', ft_rights='All rights reserved.',
@@ -340,9 +340,9 @@ EN = dict(
         slotsLeft={'one': '{n} free Founder license left out of {q}', 'other': '{n} free Founder licenses left out of {q}'},
         slotsUnlimited='Free licenses available',
         slotsFull='Free Founder licenses: all claimed',
-        slotsSub='{t} already claimed. Free downloads close when none are left.',
+        slotsSub='{t} already claimed, in the app, at sign-up.',
         slotsFallback='300 free Founder licenses: limited spots',
-        slotsSubFull='Every Founder license has been claimed: free downloads are closed.',
+        slotsSubFull='Every Founder license has been claimed: Hookline remains downloadable with a paid license.',
         ctaFull='See licenses', ctaFullNav='Licenses',
         sending='Sending…',
         errEmail='Enter a valid email address, for example you@example.com.',
@@ -436,7 +436,7 @@ LEGAL_FR = '''<p class="fine">Page provisoire : les informations entre crochets 
 <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
 <h2 id="donnees">Données personnelles</h2>
 <p>Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. La langue choisie est retenue dans le stockage local du navigateur, sans être transmise. Les polices sont hébergées sur le site même.</p>
-<p>L’email saisi dans le formulaire de téléchargement est envoyé à kmcpg.net (KM Capital Group) pour créer votre licence et vous l’envoyer. [Durée de conservation, base légale et contact pour exercer vos droits d’accès, de rectification et d’effacement à compléter.]</p>
+<p>Le téléchargement ne demande aucune donnée. L’adresse email saisie dans l’app pour créer votre compte est envoyée à kmcpg.net (KM Capital Group) pour gérer votre licence. [Durée de conservation, base légale et contact pour exercer vos droits d’accès, de rectification et d’effacement à compléter.]</p>
 <h2>Propriété intellectuelle</h2>
 <p>Hookline et son logo appartiennent à KM Capital Group. Polices Inter et Inter Tight sous licence SIL Open Font License 1.1.</p>'''
 
@@ -447,7 +447,7 @@ LEGAL_EN = '''<p class="fine">Draft page: the details in brackets must be comple
 <p>GitHub Pages — GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA.</p>
 <h2 id="data">Personal data</h2>
 <p>This site sets no cookies and uses no analytics. Your language choice is kept in your browser’s local storage and never sent anywhere. Fonts are hosted on the site itself.</p>
-<p>The email entered in the download form is sent to kmcpg.net (KM Capital Group) to create your license and send it to you. [Retention period, legal basis and contact for access, correction and deletion requests to be completed.]</p>
+<p>Downloading asks for no data. The email address you enter in the app to create your account is sent to kmcpg.net (KM Capital Group) to manage your license. [Retention period, legal basis and contact for access, correction and deletion requests to be completed.]</p>
 <h2>Intellectual property</h2>
 <p>Hookline and its logo belong to KM Capital Group. Inter and Inter Tight fonts under the SIL Open Font License 1.1.</p>'''
 
