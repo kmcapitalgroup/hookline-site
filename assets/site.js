@@ -232,7 +232,12 @@
     });
   }
   function showFull() {
-    $$('[data-cta-free]').forEach(function (a) { a.textContent = a.dataset.ctaFree === 'nav' ? T.ctaFullNav : T.ctaFull; });
+    $$('[data-cta-free]').forEach(function (a) {
+      if (a.dataset.ctaFree !== 'nav') { a.textContent = T.ctaFull; return; }
+      var label = $('[data-cta-label]', a);
+      if (label) label.textContent = T.ctaFullNav; else a.textContent = T.ctaFullNav;
+      renderNavCount(null, null);
+    });
     if (!box) return;
     box.dataset.state = 'full';
     $('.dl-success', box).hidden = true;
@@ -240,12 +245,27 @@
     full.hidden = false;
     return full;
   }
-  getProduct().then(function (d) {
-    var q = d && d.free_quota, r = d && d.free_remaining;
-    if (q == null || r == null) renderSlots('unlimited', null, null);
-    else if (r <= 0) { renderSlots('full', q, 0); showFull(); }
-    else renderSlots('open', q, r);
-  }).catch(function () { renderSlots('unknown', null, null); });
+  /* Compteur en direct dans le bouton du haut à droite : « restantes / total », relu toutes les 60 s. */
+  function renderNavCount(quota, remaining) {
+    $$('[data-nav-count]').forEach(function (el) {
+      if (quota == null || remaining == null || remaining <= 0) { el.hidden = true; el.textContent = ''; return; }
+      el.textContent = nf.format(remaining) + '/' + nf.format(quota);
+      el.title = fmt(remaining === 1 ? T.slotsLeft.one : T.slotsLeft.other, { n: nf.format(remaining), q: nf.format(quota) });
+      el.hidden = false;
+    });
+  }
+  var isFull = false;
+  function refreshSlots() {
+    if (isFull) return;
+    getProduct().then(function (d) {
+      var q = d && d.free_quota, r = d && d.free_remaining;
+      if (q == null || r == null) { renderSlots('unlimited', null, null); renderNavCount(null, null); }
+      else if (r <= 0) { isFull = true; renderSlots('full', q, 0); showFull(); }
+      else { renderSlots('open', q, r); renderNavCount(q, r); }
+    }).catch(function () { renderSlots('unknown', null, null); renderNavCount(null, null); });
+  }
+  refreshSlots();
+  if (!MOCK) setInterval(function () { if (!document.hidden) refreshSlots(); }, 60000);
 
   /* Formulaire : licence gratuite + téléchargement */
   var form = document.getElementById('dl-form');
@@ -292,7 +312,7 @@
         busy(false); setStatus('');
         var s = res.s, d = res.d;
         if (s === 200 || s === 201) return success(d);
-        if (s === 409) { renderSlots('full', null, null); var f = showFull(); if (f) f.focus(); return; }
+        if (s === 409) { isFull = true; renderSlots('full', null, null); var f = showFull(); if (f) f.focus(); return; }
         if (s === 404) { setErr('platform', T.errWinSoon); return; }
         if (s === 422) {
           var errs = d.errors || {}, shown = false;
