@@ -27,7 +27,7 @@
   <meta name="twitter:site" content="@kmcpg">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/style.css?v=20261218f">
+  <link rel="stylesheet" href="assets/style.css?v=20261218g">
   <script>document.documentElement.classList.replace('no-js', 'js');</script>
   <script>
     try {
@@ -52,7 +52,7 @@
       <a href="#faq">FAQ</a>
     </nav>
     <a class="lang" href="en/" hreflang="en" lang="en" data-lang="en" title="English">EN</a>
-    <a class="btn btn-lime btn-sm" href="#telecharger" data-cta-free="nav">Licence gratuite</a>
+    <a class="btn btn-lime btn-sm nav-cta" href="#telecharger" data-cta-free="nav"><span data-cta-label>Licence gratuite</span><span class="nav-count" data-nav-count hidden></span></a>
   </div>
   <div class="scrub" aria-hidden="true"><div class="scrub-segs"></div><i class="scrub-head"></i><span class="scrub-tc">00:00:00</span></div>
 </header>
@@ -300,7 +300,7 @@
         <h3>Licence Fondateur</h3>
         <p class="amount">Gratuite</p>
         <p class="qual">À vie, 300 licences au total</p>
-        <ul><li>Toutes les fonctions de montage et de live</li><li>Agents IA par MCP</li><li>Envoyée par email avec le téléchargement</li></ul>
+        <ul><li>Toutes les fonctions de montage et de live</li><li>Agents IA par MCP</li><li>Téléchargement direct depuis ce site</li></ul>
         <a class="btn btn-lime" href="#telecharger" data-cta-free>Obtenir ma licence gratuite</a>
       </article>
       <article class="price">
@@ -342,7 +342,7 @@
   <div class="wrap dl-grid">
     <div class="dl-intro">
       <h2 id="dl-h">Votre licence gratuite et le téléchargement</h2>
-      <p class="sec-p">Hookline demande une licence pour fonctionner. Tant qu’il reste des licences Fondateur, elle est gratuite à vie : donnez votre email, la licence vous est envoyée et le téléchargement démarre.</p>
+      <p class="sec-p">Hookline demande une licence pour fonctionner. Tant qu’il reste des licences Fondateur, elle est gratuite à vie : donnez votre email, le téléchargement démarre aussitôt sur cette page, depuis les serveurs kmcpg.net, et votre clé vous est aussi envoyée par email pour la garder.</p>
       <div class="slots slots-big" data-slots>
         <p class="slots-line"><span class="slots-dot" aria-hidden="true"></span><span data-slots-text>300 licences Fondateur gratuites : places limitées</span></p>
         <div class="slots-bar" role="progressbar" aria-label="Licences Fondateur déjà attribuées" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-slots-progress><i data-slots-fill></i></div>
@@ -369,13 +369,13 @@
           <p class="err" id="err-consent" data-err="consent"></p>
           <p class="fine" id="dl-privacy">Votre email sert uniquement à votre licence. Pas de newsletter sans votre accord. <a href="mentions-legales/#donnees">Données personnelles</a></p>
         </div>
-        <button class="btn btn-lime btn-block" type="submit">Recevoir ma licence et télécharger</button>
+        <button class="btn btn-lime btn-block" type="submit">Télécharger Hookline</button>
         <p class="form-status" role="status" aria-live="polite" data-status></p>
       </form>
 
       <div class="dl-result dl-success" hidden tabindex="-1">
-        <h3>Votre licence a été envoyée par e-mail</h3>
-        <p data-ok-file>Le téléchargement de Hookline démarre.</p>
+        <h3>Le téléchargement est lancé</h3>
+        <p data-ok-file>Le téléchargement de Hookline démarre. Votre clé de licence vous a aussi été envoyée par email.</p>
         <ol class="how">
           <li>Installez Hookline (sur Mac : glissez l’app dans Applications).</li><li>Ouvrez l’app.</li><li>Collez la clé reçue par email, ou connectez-vous avec la même adresse.</li>
         </ol>
@@ -393,7 +393,7 @@
       </div>
     </div>
     <ol class="how dl-how">
-      <li>Indiquez votre email et votre système.</li><li>Votre licence arrive par email, le téléchargement démarre.</li><li>Ouvrez Hookline et collez la clé, ou connectez-vous avec votre email.</li>
+      <li>Indiquez votre email et votre système.</li><li>Le téléchargement démarre ici, depuis kmcpg.net ; la clé vous est aussi envoyée par email.</li><li>Ouvrez Hookline et collez la clé, ou connectez-vous avec votre email.</li>
     </ol>
   </div>
 </section>
@@ -417,7 +417,7 @@
 </footer>
 
 <script type="application/json" id="i18n">{"slotsLeft": {"one": "{n} licence Fondateur gratuite restante sur {q}", "other": "{n} licences Fondateur gratuites restantes sur {q}"}, "slotsUnlimited": "Licences gratuites disponibles", "slotsFull": "Licences Fondateur gratuites : complet", "slotsSub": "{t} déjà attribuées. Le téléchargement gratuit ferme quand il n’en reste plus.", "slotsFallback": "300 licences Fondateur gratuites : places limitées", "slotsSubFull": "Toutes les licences Fondateur sont attribuées : le téléchargement gratuit est fermé.", "ctaFull": "Voir les licences", "ctaFullNav": "Licences", "sending": "Envoi en cours…", "errEmail": "Indiquez une adresse email valide, par exemple vous@exemple.fr.", "errConsent": "Cochez la case pour que nous puissions créer votre licence.", "errPlatform": "Choisissez macOS ou Windows.", "errWinSoon": "Windows alpha bientôt : cette version n’est pas encore publiée. Choisissez macOS ou revenez un peu plus tard.", "errRate": "Trop de tentatives. Patientez quelques minutes puis réessayez.", "errNetwork": "Le serveur des licences ne répond pas. Vérifiez votre connexion et réessayez.", "errServer": "Le serveur des licences a renvoyé une erreur. Réessayez dans un instant.", "okFile": "Le téléchargement de {file} ({v}) démarre.", "okMock": "Démo : aucun fichier n’est téléchargé.", "play": "Lire la vidéo", "pause": "Mettre la vidéo en pause", "klapLines": ["« coupe ici »", "« enlève les silences »", "« mets son nom en bas »", "« zoom lent »", "« baisse la musique »"]}</script>
-<script src="assets/config.js?v=20261218f"></script>
-<script src="assets/site.js?v=20261218f" defer></script>
+<script src="assets/config.js?v=20261218g"></script>
+<script src="assets/site.js?v=20261218g" defer></script>
 </body>
 </html>

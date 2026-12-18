@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kmcapitalgroup.github.io/hookline-site/'  # à changer si un domaine est choisi
 BASE_PATH = '/hookline-site/'  # chemin du site sur le serveur (pour 404.html) ; '/' avec un domaine
-VERSION = '20261218f'
+VERSION = '20261218g'
 
 # Les adresses viennent de assets/config.js (source unique, lue aussi par le navigateur).
 _cfg = (ROOT / 'assets/config.js').read_text(encoding='utf-8')
@@ -131,7 +131,7 @@ FR = dict(
     pr_h2='Tarifs',
     pr_lead='Hookline demande une licence. Les premières sont gratuites, à vie.',
     p1_name='Licence Fondateur', p1_amount='Gratuite', p1_qual='À vie, 300 licences au total',
-    p1_a='Toutes les fonctions de montage et de live', p1_b='Agents IA par MCP', p1_c='Envoyée par email avec le téléchargement',
+    p1_a='Toutes les fonctions de montage et de live', p1_b='Agents IA par MCP', p1_c='Téléchargement direct depuis ce site',
     p1_cta='Obtenir ma licence gratuite',
     p2_name='Licence à vie', p2_qual='Prix de lancement pour les 500 premières licences à vie vendues, puis 149 €',
     p2_amount='79 €', p2_was='149 €', p2_was_sr='Prix normal :', p2_now_sr='prix de lancement :',
@@ -161,15 +161,15 @@ FR = dict(
     q8='Hookline est-il disponible en anglais ?',
     a8='Oui. L’interface, les commandes vocales, la transcription et les tutoriels existent en français et en anglais, et se changent sans redémarrer.',
     dl_h2='Votre licence gratuite et le téléchargement',
-    dl_lead='Hookline demande une licence pour fonctionner. Tant qu’il reste des licences Fondateur, elle est gratuite à vie : donnez votre email, la licence vous est envoyée et le téléchargement démarre.',
-    how1='Indiquez votre email et votre système.', how2='Votre licence arrive par email, le téléchargement démarre.', how3='Ouvrez Hookline et collez la clé, ou connectez-vous avec votre email.',
+    dl_lead='Hookline demande une licence pour fonctionner. Tant qu’il reste des licences Fondateur, elle est gratuite à vie : donnez votre email, le téléchargement démarre aussitôt sur cette page, depuis les serveurs kmcpg.net, et votre clé vous est aussi envoyée par email pour la garder.',
+    how1='Indiquez votre email et votre système.', how2='Le téléchargement démarre ici, depuis kmcpg.net ; la clé vous est aussi envoyée par email.', how3='Ouvrez Hookline et collez la clé, ou connectez-vous avec votre email.',
     f_email='Email', f_email_ph='vous@exemple.fr', f_platform='Système', f_mac_note='Apple Silicon',
     f_consent='J’accepte que KM Capital Group utilise mon email pour créer ma licence et me l’envoyer.',
     f_privacy='Votre email sert uniquement à votre licence. Pas de newsletter sans votre accord.',
     f_privacy_link='Données personnelles', privacy_anchor='#donnees',
-    f_submit='Recevoir ma licence et télécharger',
-    ok_h='Votre licence a été envoyée par e-mail',
-    ok_p='Le téléchargement de Hookline démarre.',
+    f_submit='Télécharger Hookline',
+    ok_h='Le téléchargement est lancé',
+    ok_p='Le téléchargement de Hookline démarre. Votre clé de licence vous a aussi été envoyée par email.',
     ok1='Installez Hookline (sur Mac : glissez l’app dans Applications).', ok2='Ouvrez l’app.', ok3='Collez la clé reçue par email, ou connectez-vous avec la même adresse.',
     ok_manual='Le téléchargement ne démarre pas ?', ok_manual_link='Télécharger Hookline',
     full_h='Les licences gratuites sont toutes attribuées',
@@ -289,7 +289,7 @@ EN = dict(
     pr_h2='Pricing',
     pr_lead='Hookline needs a license. The first ones are free, for life.',
     p1_name='Founder license', p1_amount='Free', p1_qual='For life, 300 licenses in total',
-    p1_a='Every editing and live feature', p1_b='AI agents through MCP', p1_c='Emailed to you with the download',
+    p1_a='Every editing and live feature', p1_b='AI agents through MCP', p1_c='Direct download from this site',
     p1_cta='Get my free license',
     p2_name='Lifetime license', p2_qual='Launch price for the first 500 lifetime licenses sold, then €149',
     p2_amount='€79', p2_was='€149', p2_was_sr='Regular price:', p2_now_sr='launch price:',
@@ -319,15 +319,15 @@ EN = dict(
     q8='Is Hookline available in English?',
     a8='Yes. The interface, voice commands, transcription and tutorials exist in French and English, and switch without a restart.',
     dl_h2='Your free license and download',
-    dl_lead='Hookline needs a license to run. While Founder licenses remain, yours is free for life: enter your email, the license is sent to you and the download starts.',
-    how1='Enter your email and your system.', how2='Your license arrives by email and the download starts.', how3='Open Hookline and paste the key, or sign in with your email.',
+    dl_lead='Hookline needs a license to run. While Founder licenses remain, yours is free for life: enter your email and the download starts right on this page, from the kmcpg.net servers; your key is also emailed to you so you can keep it.',
+    how1='Enter your email and your system.', how2='The download starts here, from kmcpg.net; your key is also emailed to you.', how3='Open Hookline and paste the key, or sign in with your email.',
     f_email='Email', f_email_ph='you@example.com', f_platform='System', f_mac_note='Apple Silicon',
     f_consent='I agree that KM Capital Group uses my email to create my license and send it to me.',
     f_privacy='Your email is only used for your license. No newsletter without your consent.',
     f_privacy_link='Personal data', privacy_anchor='#data',
-    f_submit='Get my license and download',
-    ok_h='Your license has been emailed to you',
-    ok_p='The Hookline download is starting.',
+    f_submit='Download Hookline',
+    ok_h='Your download has started',
+    ok_p='The Hookline download is starting. Your license key has also been emailed to you.',
     ok1='Install Hookline (on a Mac: drag the app into Applications).', ok2='Open the app.', ok3='Paste the key from the email, or sign in with the same address.',
     ok_manual='Download not starting?', ok_manual_link='Download Hookline',
     full_h='Every free license has been claimed',
