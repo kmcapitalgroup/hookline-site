@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kmcapitalgroup.github.io/hookline-site/'  # à changer si un domaine est choisi
 BASE_PATH = '/hookline-site/'  # chemin du site sur le serveur (pour 404.html) ; '/' avec un domaine
-VERSION = '20261218e'
+VERSION = '20261218f'
 
 # Les adresses viennent de assets/config.js (source unique, lue aussi par le navigateur).
 _cfg = (ROOT / 'assets/config.js').read_text(encoding='utf-8')
@@ -49,7 +49,7 @@ FR = dict(
     meta_desc='Montez Shorts, Reels, TikTok, podcasts et documentaires, diffusez vos lives, à la voix ou avec Claude, Codex et Gemini via MCP. Pour macOS. Licences Fondateur gratuites en nombre limité.',
     og_desc='Montage de Shorts, podcasts et documentaires, studio live, et agents IA (Claude, Codex, Gemini) branchés par MCP. Licences Fondateur gratuites en nombre limité.',
     og_alt='Hookline, l’éditeur vidéo piloté à la voix et par vos agents IA',
-    ld_offer='Licence Fondateur gratuite à vie, limitée à 500 licences',
+    ld_offer='Licence Fondateur gratuite à vie, limitée à 300 licences',
     skip='Aller au contenu', nav_label='Sections',
     nav_edit='Montage', nav_agents='Agents IA', nav_live='Live', nav_pricing='Tarifs', nav_download='Licence gratuite',
     hero_kicker='Éditeur vidéo et studio live pour créateurs',
@@ -57,7 +57,7 @@ FR = dict(
     hero_lead='Shorts, Reels, TikTok, podcasts, documentaires et lives. Pendant la lecture, dites « coupe ici » ou « zoom lent » : c’est fait. Et tout ce que fait l’interface, Claude, Codex ou Gemini peuvent le faire pour vous, sous vos yeux.',
     cta_free='Obtenir ma licence gratuite', cta_tour='Voir l’éditeur',
     hero_note='Mac Apple Silicon, Windows en alpha. Une licence gratuite est nécessaire pour utiliser Hookline.',
-    slots_fallback='500 licences Fondateur gratuites : places limitées',
+    slots_fallback='300 licences Fondateur gratuites : places limitées',
     slots_bar_label='Licences Fondateur déjà attribuées',
     slots_sub='Le téléchargement gratuit ferme quand toutes les licences Fondateur sont attribuées.',
     vid_play='Lire la vidéo', vid_pause='Mettre la vidéo en pause',
@@ -130,7 +130,7 @@ FR = dict(
     s5_t='Contrôle qualité automatique', s5_d='Et un plafond de dépenses par session.',
     pr_h2='Tarifs',
     pr_lead='Hookline demande une licence. Les premières sont gratuites, à vie.',
-    p1_name='Licence Fondateur', p1_amount='Gratuite', p1_qual='À vie, 500 licences au total',
+    p1_name='Licence Fondateur', p1_amount='Gratuite', p1_qual='À vie, 300 licences au total',
     p1_a='Toutes les fonctions de montage et de live', p1_b='Agents IA par MCP', p1_c='Envoyée par email avec le téléchargement',
     p1_cta='Obtenir ma licence gratuite',
     p2_name='Licence à vie', p2_qual='Prix de lancement pour les 500 premières licences à vie vendues, puis 149 €',
@@ -145,7 +145,7 @@ FR = dict(
     pr_fine='Le Studio IA, optionnel, utilise vos propres comptes fal.ai et ElevenLabs, facturés par ces services.',
     faq_h2='Questions fréquentes',
     q1='Pourquoi faut-il une licence, même gratuite ?',
-    a1='La licence active Hookline sur vos ordinateurs (jusqu’à 3 Mac). Les 500 licences Fondateur sont gratuites à vie, mais il n’y en aura pas d’autres : le compteur de cette page indique combien il en reste.',
+    a1='La licence active Hookline sur vos ordinateurs (jusqu’à 3 Mac). Les 300 licences Fondateur sont gratuites à vie, mais il n’y en aura pas d’autres : le compteur de cette page indique combien il en reste.',
     q2='Que se passe-t-il quand les licences gratuites sont toutes attribuées ?',
     a2='Le téléchargement gratuit ferme sur ce site. Hookline reste disponible avec la licence à vie (149 €, au prix de lancement de 79 € pour les 500 premières licences à vie vendues) ou avec l’abonnement (9 € par mois ou 69 € par an).',
     q3='Mes vidéos sont-elles envoyées sur Internet ?',
@@ -183,7 +183,7 @@ FR = dict(
         slotsUnlimited='Licences gratuites disponibles',
         slotsFull='Licences Fondateur gratuites : complet',
         slotsSub='{t} déjà attribuées. Le téléchargement gratuit ferme quand il n’en reste plus.',
-        slotsFallback='500 licences Fondateur gratuites : places limitées',
+        slotsFallback='300 licences Fondateur gratuites : places limitées',
         slotsSubFull='Toutes les licences Fondateur sont attribuées : le téléchargement gratuit est fermé.',
         ctaFull='Voir les licences', ctaFullNav='Licences',
         sending='Envoi en cours…',
@@ -207,7 +207,7 @@ EN = dict(
     meta_desc='Edit Shorts, Reels, TikToks, podcasts and documentaries and stream your lives, by voice or with Claude, Codex and Gemini through MCP. For macOS. Limited free Founder licenses.',
     og_desc='Edit Shorts, podcasts and documentaries, run a live studio, and plug in AI agents (Claude, Codex, Gemini) through MCP. Limited free Founder licenses.',
     og_alt='Hookline, the video editor you drive with your voice and your AI agents',
-    ld_offer='Free lifetime Founder license, limited to 500 licenses',
+    ld_offer='Free lifetime Founder license, limited to 300 licenses',
     skip='Skip to content', nav_label='Sections',
     nav_edit='Editing', nav_agents='AI agents', nav_live='Live', nav_pricing='Pricing', nav_download='Free license',
     hero_kicker='Video editor and live studio for creators',
@@ -215,7 +215,7 @@ EN = dict(
     hero_lead='Shorts, Reels, TikToks, podcasts, documentaries and lives. During playback, say “cut here” or “slow zoom” and it’s done. Anything the interface does, Claude, Codex or Gemini can do for you while you watch.',
     cta_free='Get my free license', cta_tour='See the editor',
     hero_note='Apple Silicon Macs, Windows in alpha. A free license is required to use Hookline.',
-    slots_fallback='500 free Founder licenses: limited spots',
+    slots_fallback='300 free Founder licenses: limited spots',
     slots_bar_label='Founder licenses already claimed',
     slots_sub='Free downloads close once every Founder license is claimed.',
     vid_play='Play video', vid_pause='Pause video',
@@ -288,7 +288,7 @@ EN = dict(
     s5_t='Automatic quality check', s5_d='And a spending cap per session.',
     pr_h2='Pricing',
     pr_lead='Hookline needs a license. The first ones are free, for life.',
-    p1_name='Founder license', p1_amount='Free', p1_qual='For life, 500 licenses in total',
+    p1_name='Founder license', p1_amount='Free', p1_qual='For life, 300 licenses in total',
     p1_a='Every editing and live feature', p1_b='AI agents through MCP', p1_c='Emailed to you with the download',
     p1_cta='Get my free license',
     p2_name='Lifetime license', p2_qual='Launch price for the first 500 lifetime licenses sold, then €149',
@@ -303,7 +303,7 @@ EN = dict(
     pr_fine='The optional AI Studio uses your own fal.ai and ElevenLabs accounts, billed by those services.',
     faq_h2='Questions',
     q1='Why do I need a license, even a free one?',
-    a1='The license activates Hookline on your computers (up to 3 Macs). The 500 Founder licenses are free for life, and there will be no more: the counter on this page shows how many are left.',
+    a1='The license activates Hookline on your computers (up to 3 Macs). The 300 Founder licenses are free for life, and there will be no more: the counter on this page shows how many are left.',
     q2='What happens once every free license is claimed?',
     a2='Free downloads close on this site. Hookline stays available with the lifetime license (€149, at a launch price of €79 for the first 500 lifetime licenses sold) or with the subscription (€9 per month or €69 per year).',
     q3='Are my videos sent online?',
@@ -340,7 +340,7 @@ EN = dict(
         slotsUnlimited='Free licenses available',
         slotsFull='Free Founder licenses: all claimed',
         slotsSub='{t} already claimed. Free downloads close when none are left.',
-        slotsFallback='500 free Founder licenses: limited spots',
+        slotsFallback='300 free Founder licenses: limited spots',
         slotsSubFull='Every Founder license has been claimed: free downloads are closed.',
         ctaFull='See licenses', ctaFullNav='Licenses',
         sending='Sending…',

@@ -38,7 +38,7 @@ Le serveur doit autoriser l’origine du site en CORS (`https://kmcapitalgroup.g
 
 ### Démo sans serveur
 
-Ajouter à l’adresse : `?mock=open` (117 licences restantes sur 500, macOS réussit, Windows répond « bientôt »), `?mock=full` (complet) ou `?mock=error` (serveur injoignable).
+Ajouter à l’adresse : `?mock=open` (117 licences restantes sur 300, macOS réussit, Windows répond « bientôt »), `?mock=full` (complet) ou `?mock=error` (serveur injoignable).
 
 ## Modifier les textes
 
