@@ -377,3 +377,10 @@ figcaption { margin-top: 14px; font-size: .88rem; color: var(--muted); line-heig
   .hero-demo .screen { transform: none; }
   .kara span { color: var(--text); }
 }
+
+/* Compteur en direct des licences Fondateur dans le bouton du haut à droite */
+.nav-cta { gap: 8px; }
+.nav-count { font-variant-numeric: tabular-nums; font-size: .78rem; font-weight: 800; padding: 2px 7px; border-radius: 999px; background: rgba(15,16,8,.14); }
+.nav-count[hidden] { display: none; }
+.nav-cta { white-space: nowrap; }
+@media (max-width: 400px) { .nav .nav-cta { padding: 0 9px; font-size: .8rem; gap: 6px; } .nav-count { font-size: .72rem; padding: 2px 6px; } }
