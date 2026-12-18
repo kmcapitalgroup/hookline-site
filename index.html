@@ -232,6 +232,31 @@
         <p class="works">Fonctionne avec <span>Claude Desktop</span> <span>Claude Code</span> <span>Codex</span> <span>Gemini CLI</span> <span>Cursor</span></p>
       </div>
     </div>
+    <div class="gal" role="group" aria-labelledby="gal-h">
+      <h3 id="gal-h" class="gal-h">Ce que vous dites à l’agent, ce que Hookline fait</h3>
+      <p class="gal-lead">Trois consignes, les outils que l’agent appelle, et le résultat dans l’éditeur.</p>
+      <ul class="gal-grid">
+        <li class="gal-card">
+          <p class="gal-say">« Fais-en un Short vertical, sans les silences ni les “euh”. »</p>
+          <p class="gal-call"><span class="k">→</span> remove_silences · remove_fillers · set_canvas</p>
+          <img src="assets/img/gal-short.webp" alt="Capture réelle : à gauche le clip 16:9 d’origine, à droite le Short 9:16 obtenu, avec titre d’accroche et sous-titres." width="800" height="600" loading="lazy" decoding="async">
+          <p class="gal-res">Avant : clip 16:9 de 19,8 s. Après : Short 9:16 de 12,6 s (ici avec les sous-titres et le titre des deux consignes suivantes).</p>
+        </li>
+        <li class="gal-card">
+          <p class="gal-say">« Ajoute des sous-titres karaoké. »</p>
+          <p class="gal-call"><span class="k">→</span> add_captions {"style":"karaoke"}</p>
+          <img src="assets/img/gal-karaoke.webp" alt="Capture réelle de l’aperçu : sous-titre karaoké « je vous montre comment », le mot « comment » en jaune." width="520" height="390" loading="lazy" decoding="async">
+          <p class="gal-res">Le mot prononcé s’allume, ligne par ligne.</p>
+        </li>
+        <li class="gal-card">
+          <p class="gal-say">« Mets un titre d’accroche : Un Short en 2 minutes. »</p>
+          <p class="gal-call"><span class="k">→</span> add_hook_title {"text":"Un Short en *2 minutes*"}</p>
+          <img src="assets/img/gal-titre.webp" alt="Capture réelle de l’aperçu : titre d’accroche « Un Short en 2 minutes » en haut du Short." width="520" height="390" loading="lazy" decoding="async">
+          <p class="gal-res">Les mots entre étoiles prennent la couleur d’accent.</p>
+        </li>
+      </ul>
+      <p class="gal-note">Captures réelles de l’app, sur un clip de test (voix de synthèse). Les consignes sont des exemples de phrases ; les appels affichés sont ceux réellement exécutés par le serveur MCP de Hookline.</p>
+    </div>
   </div>
 </section>
 
