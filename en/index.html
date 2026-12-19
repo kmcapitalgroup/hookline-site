@@ -228,6 +228,31 @@
         <p class="works">Works with <span>Claude Desktop</span> <span>Claude Code</span> <span>Codex</span> <span>Gemini CLI</span> <span>Cursor</span></p>
       </div>
     </div>
+    <div class="gal" role="group" aria-labelledby="gal-h">
+      <h3 id="gal-h" class="gal-h">What you tell your agent, what Hookline does</h3>
+      <p class="gal-lead">Three requests, the tools the agent calls, and the result in the editor.</p>
+      <ul class="gal-grid">
+        <li class="gal-card">
+          <p class="gal-say">“Make it a vertical Short, without the silences or the ums.”</p>
+          <p class="gal-call"><span class="k">→</span> remove_silences · remove_fillers · set_canvas</p>
+          <img src="../assets/img/gal-short.webp" alt="Real capture: on the left the original 16:9 clip, on the right the resulting 9:16 Short with a hook title and captions." width="800" height="600" loading="lazy" decoding="async">
+          <p class="gal-res">Before: 19.8 s 16:9 clip. After: 12.6 s 9:16 Short (shown with the captions and title from the next two requests).</p>
+        </li>
+        <li class="gal-card">
+          <p class="gal-say">“Add karaoke captions.”</p>
+          <p class="gal-call"><span class="k">→</span> add_captions {"style":"karaoke"}</p>
+          <img src="../assets/img/gal-karaoke.webp" alt="Real capture of the preview: karaoke caption with the current word highlighted in yellow." width="520" height="390" loading="lazy" decoding="async">
+          <p class="gal-res">The spoken word lights up, line by line.</p>
+        </li>
+        <li class="gal-card">
+          <p class="gal-say">“Add a hook title: A Short in 2 minutes.”</p>
+          <p class="gal-call"><span class="k">→</span> add_hook_title {"text":"Un Short en *2 minutes*"}</p>
+          <img src="../assets/img/gal-titre.webp" alt="Real capture of the preview: hook title “Un Short en 2 minutes” at the top of the Short." width="520" height="390" loading="lazy" decoding="async">
+          <p class="gal-res">Words between asterisks take the accent color.</p>
+        </li>
+      </ul>
+      <p class="gal-note">Real captures of the app, on a test clip (synthetic voice, French). The requests are example phrasings; the calls shown are the ones actually run by Hookline’s MCP server.</p>
+    </div>
   </div>
 </section>
 

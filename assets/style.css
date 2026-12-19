@@ -202,6 +202,18 @@ figcaption { margin-top: 14px; font-size: .88rem; color: var(--muted); line-heig
 .rpc-h { font-size: .8rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
 .rpc pre { margin: 0; overflow-x: auto; font: 500 .82rem/1.6 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: var(--text-3); }
 .rpc .k { color: var(--lime); }
+.gal { margin-top: clamp(48px, 6vw, 80px); }
+.gal-h { font-size: clamp(1.3rem, 2.2vw, 1.7rem); color: var(--text); margin: 0 0 8px; }
+.gal-lead { color: var(--body); margin: 0 0 24px; }
+.gal-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.gal-card { background: var(--bg-2); border: 1px solid var(--border-2); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.gal-say { margin: 0; color: var(--text); font-weight: 600; line-height: 1.4; }
+.gal-call { margin: 0; font: 500 .76rem/1.5 ui-monospace, 'SF Mono', Menlo, Consolas, monospace; color: var(--muted); overflow-wrap: anywhere; }
+.gal-call .k { color: var(--lime); }
+.gal-card img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #0b0b0d; border-radius: 10px; border: 1px solid var(--border); }
+.gal-res { margin: 0; color: var(--body); font-size: .92rem; }
+.gal-note { margin: 16px 0 0; color: var(--muted); font-size: .82rem; }
+@media (max-width: 820px) { .gal-grid { grid-template-columns: 1fr; } }
 .works { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: var(--muted); font-size: .92rem; }
 .works span { color: var(--text); background: var(--surface-2); border: 1px solid var(--border-2); border-radius: 8px; padding: 5px 10px; font-weight: 600; }
 
