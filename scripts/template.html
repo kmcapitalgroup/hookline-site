@@ -75,8 +75,8 @@
     <figure class="hero-demo">
       <div class="screen">
         <div class="screen-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-        <video id="hero-video" autoplay muted loop playsinline preload="metadata" width="900" height="562" poster="{{base}}assets/media/hero-poster.webp" aria-describedby="hero-cap">
-          <source src="{{base}}assets/media/hero.mp4" type="video/mp4">
+        <video id="hero-video" autoplay muted loop playsinline preload="metadata" width="900" height="562" poster="{{base}}assets/media/hero-{{lang}}-poster.webp" aria-describedby="hero-cap">
+          <source src="{{base}}assets/media/hero-{{lang}}.mp4" type="video/mp4">
         </video>
         <button class="vid-toggle" type="button" data-video="hero-video" data-play="{{vid_play}}" data-pause="{{vid_pause}}" aria-label="{{vid_pause}}">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
@@ -111,8 +111,8 @@
     </header>
     <figure class="film-fig">
       <div class="screen film-screen">
-        <video id="film-video" muted loop playsinline preload="none" width="1280" height="720" poster="{{base}}assets/media/promo-{{lang}}-poster.webp" aria-describedby="film-cap">
-          <source src="{{base}}assets/media/promo-{{lang}}.mp4" type="video/mp4">
+        <video id="film-video" muted loop playsinline preload="none" width="1280" height="720" poster="{{base}}assets/media/promo-{{lang}}-poster.webp?v=2" aria-describedby="film-cap">
+          <source src="{{base}}assets/media/promo-{{lang}}.mp4?v=2" type="video/mp4">
         </video>
         <button class="film-sound" type="button" data-film-sound data-video="film-video">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -182,8 +182,8 @@
     <div class="agents-grid">
       <figure class="ag-demo">
         <div class="screen cutin">
-          <video id="agent-video" autoplay muted loop playsinline preload="none" width="900" height="562" poster="{{base}}assets/media/agent-en-direct-poster.webp" aria-describedby="ag-cap">
-            <source src="{{base}}assets/media/agent-en-direct.mp4" type="video/mp4">
+          <video id="agent-video" autoplay muted loop playsinline preload="none" width="900" height="562" poster="{{base}}assets/media/agent-{{lang}}-poster.webp" aria-describedby="ag-cap">
+            <source src="{{base}}assets/media/agent-{{lang}}.mp4" type="video/mp4">
           </video>
           <button class="vid-toggle" type="button" data-video="agent-video" data-play="{{vid_play}}" data-pause="{{vid_pause}}" aria-label="{{vid_pause}}">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="i-play" d="M8 5v14l11-7z"/></svg>
