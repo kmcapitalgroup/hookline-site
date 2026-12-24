@@ -502,7 +502,7 @@ NOT_FOUND = '''<!doctype html>
 '''
 
 
-def main():
+def legacy_main():
     tpl = (ROOT / 'scripts/template.html').read_text(encoding='utf-8')
     (ROOT / 'index.html').write_text(render(tpl, FR, '', SITE, 'en/', REDIRECT_FR), encoding='utf-8')
     (ROOT / 'en').mkdir(exist_ok=True)
@@ -539,6 +539,13 @@ def main():
 ''', encoding='utf-8')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n', encoding='utf-8')
     print('ok')
+
+
+def main():
+    # The original landing is now served by the KMCPG Laravel application.
+    # Keep historical sources but never overwrite the legacy redirect pages.
+    from build_redirects import main as build_redirects
+    return build_redirects()
 
 
 if __name__ == '__main__':

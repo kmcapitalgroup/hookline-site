@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kmcapitalgroup.github.io/hookline-site/sitemap.xml
+Sitemap: https://hookline.kmcpg.net/sitemap.xml
